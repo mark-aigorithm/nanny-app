@@ -94,7 +94,7 @@ export function LiveShiftCard({ booking, onRefresh }: Props) {
             onPress={watchLive}
             accessibilityRole="button"
           >
-            <Ionicons name="videocam" size={20} color={colors.successDark} />
+            <Ionicons name="videocam" size={20} color={colors.liveSurface} />
             <Text style={styles.primaryActionText}>Watch live</Text>
           </PressableScale>
         ) : null}
@@ -123,9 +123,9 @@ export function LiveShiftCard({ booking, onRefresh }: Props) {
               accessibilityRole="button"
             >
               {phone ? (
-                <Ionicons name="call" size={20} color={colors.successDark} />
+                <Ionicons name="call" size={20} color={colors.liveSurface} />
               ) : (
-                <ActivityIndicator color={colors.successDark} />
+                <ActivityIndicator color={colors.liveSurface} />
               )}
               <Text style={styles.primaryActionText}>Call {nanny.firstName}</Text>
             </PressableScale>
@@ -208,7 +208,7 @@ const AVATAR = 52;
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: colors.successDark,
+    backgroundColor: colors.liveSurface,
     borderRadius: borderRadius['2xl'],
     padding: spacing.xl,
     gap: spacing.xl,
@@ -234,9 +234,9 @@ const styles = StyleSheet.create({
     width: 14,
     height: 14,
     borderRadius: 7,
-    backgroundColor: colors.liveGreen,
+    backgroundColor: colors.liveAccent,
     borderWidth: 2.5,
-    borderColor: colors.successDark,
+    borderColor: colors.liveSurface,
   },
   who: {
     flex: 1,
@@ -244,7 +244,7 @@ const styles = StyleSheet.create({
   },
   live: {
     ...typeScale.captionBold,
-    color: colors.liveGreen,
+    color: colors.liveAccent,
   },
   name: {
     ...typeScale.headingMd,
@@ -252,7 +252,7 @@ const styles = StyleSheet.create({
   },
   sub: {
     ...typeScale.bodySm,
-    color: colors.successLight,
+    color: colors.onLiveSurfaceMuted,
   },
   actions: {
     flexDirection: 'row',
@@ -271,7 +271,7 @@ const styles = StyleSheet.create({
   },
   primaryActionText: {
     ...typeScale.labelLg,
-    color: colors.successDark,
+    color: colors.liveSurface,
     flexShrink: 1,
   },
   roundAction: {
@@ -328,6 +328,6 @@ const styles = StyleSheet.create({
   },
   hourChipText: {
     ...typeScale.labelMd,
-    color: colors.successDark,
+    color: colors.liveSurface,
   },
 });

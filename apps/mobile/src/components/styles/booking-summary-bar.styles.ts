@@ -64,15 +64,20 @@ export const styles = StyleSheet.create({
   ctaPressed: {
     opacity: 0.9,
   },
+  // The shared disabled pair (as Button uses): white on a pale fill read as a
+  // faded enabled button.
   ctaDisabled: {
-    backgroundColor: colors.taupe,
+    backgroundColor: colors.actionDisabled,
     shadowOpacity: 0,
     elevation: 0,
   },
   ctaText: {
     ...typeScale.labelLg,
     fontFamily: fontFamily.bold,
-    color: colors.white,
+    color: colors.onPrimaryAction,
     textAlign: 'center',
+  },
+  ctaTextDisabled: {
+    color: colors.onActionDisabled,
   },
 });

@@ -1,72 +1,106 @@
+/**
+ * Mom's Hub palette (visual identity, 2026-12). Four brand colours: pink
+ * #f94573, plum #65123d, yellow #ffb410 and blush #f7e8eb. Everything else
+ * here is a tint or shade of those, measured from the designer's mock-ups.
+ *
+ * Token names predate the rebrand (sage/taupe era) and are kept so call sites
+ * don't churn; the comments say what each one is now.
+ */
 const palette = {
   // Primary palette
-  primary: '#97a591',
-  primaryDark: '#556251',
-  primaryMuted: 'rgba(151,165,145,0.15)',
+  /** Brand pink. Decoration only (background blobs, gradients) and the big
+   *  CTA fill (`brandAction`); 3.4:1 with white, too light for small text. */
+  primary: '#f94573',
+  /** Deep pink, the app's accent: text, links, icons, spinners, selected
+   *  borders, progress. 5.2:1 on white, 4.7:1 on the blush page. */
+  primaryDark: '#cf2657',
+  primaryMuted: 'rgba(249,69,115,0.12)',
 
   // Backgrounds
-  background: '#fdfaf8',
+  /** Blush page background. */
+  background: '#fdf2f6',
   surface: '#ffffff',
-  surfaceMuted: '#f0edeb',
+  /** Light pink fill: image placeholders, unselected chips, icon circles. */
+  surfaceMuted: '#fce4ea',
 
-  // Taupe / warm neutrals
-  taupe: '#e3d5ca',
-  taupeLight: 'rgba(227,213,202,0.5)',
-  taupeHeader: '#e3d5ca',
-  warmBorder: '#ebddd2',
-  warmLight: '#f5dec8',
-  warmSubtle: '#f0e9df',
+  // Warm neutrals — now the pink and peach fills of the mock-ups
+  /** Pink tile (Account and Services tiles, chips, header fill). */
+  taupe: '#f8d5db',
+  taupeLight: 'rgba(248,213,219,0.5)',
+  taupeHeader: '#f8d5db',
+  warmBorder: '#f3cdd7',
+  /** Peach: inputs, steppers, the "Book a Nanny" card, avatar fill. */
+  warmLight: '#fde0c9',
+  warmSubtle: '#fdeee4',
 
-  // Text
-  textPrimary: '#1b1c1b',
-  textSecondary: '#444842',
-  textMuted: '#7a7a7a',
-  textTertiary: '#6b6158',
-  textDark: '#2e2e2e',
-  textPlaceholder: '#b0a89e',
+  // Text — plum family
+  textPrimary: '#65123d',
+  textSecondary: '#6e3a55',
+  textMuted: '#8a5c72',
+  textTertiary: '#7d4a63',
+  textDark: '#4d0d2e',
+  textPlaceholder: '#b38a9c',
 
   // Activity type tints
-  tintPurple: '#ddd6ec',
-  tintYellow: '#f5eac8',
-  tintAmber: '#8b6914',
+  tintPurple: '#f1d6ef',
+  tintYellow: '#ffe9b3',
+  /** Dark amber for text and icons on yellow tints (6:1 on `tintYellow`). */
+  tintAmber: '#7a4f00',
 
-  // Bronze accent
-  bronze: '#b89d78',
+  // Amber accent (was bronze)
+  bronze: '#c98a1a',
 
   // Neutral fills (skeletons, dividers, disabled)
-  neutralLight: '#e5e2e0',
+  neutralLight: '#eee0e5',
   errorLight: '#fdf0ee',
 
   // Accent / semantic
-  gold: '#f5a623',
-  goldWarm: '#c4a882',
+  /** Brand yellow: ratings, Care Points, progress fills. */
+  gold: '#ffb410',
+  goldWarm: '#f0a300',
   error: '#c0634a',
   errorDark: '#ba1a1a',
-  favorited: '#e57373',
-  success: '#6a9b6a',
-  successDark: '#3d6b3d',
-  successLight: '#d4e8d4',
-  successText: '#2e5e2e',
-  liveGreen: '#4ade80',
+  favorited: '#f94573',
+  // "Success" in brand colours — there is no green in the identity. Like the
+  // mock-ups' yellow "Verified" pill: confirmed badges, savings and done
+  // ticks are a yellow tint with plum text and icons (11:1). `success` itself
+  // (ticks, met requirements, a confirming fill) is the deep pink accent.
+  success: '#cf2657',
+  successDark: '#65123d',
+  successLight: '#ffe9b3',
+  successText: '#65123d',
+  /** Was the live green; now the brand yellow (online dots). */
+  liveGreen: '#ffb410',
 
   // Utility
   white: '#ffffff',
   black: '#000000',
   transparent: 'transparent',
-  overlay: 'rgba(0,0,0,0.4)',
-  overlayLight: 'rgba(0,0,0,0.15)',
-  borderSubtle: 'rgba(0,0,0,0.06)',
+  overlay: 'rgba(60,8,35,0.45)',
+  overlayLight: 'rgba(60,8,35,0.15)',
+  borderSubtle: 'rgba(101,18,61,0.08)',
 } as const;
 
 export const colors = {
   ...palette,
-  // Filled-button roles. Aliases of palette values, not new hues. The app's one
-  // accent is the deep sage `primaryDark`: white on it is 6.5:1 and it is 6.2:1
-  // on cream, where the light sage `primary` is 2.49:1 and read as disabled.
-  // `primary` is kept for decoration only (background blobs, gradients); a
+  // Filled-button roles. Aliases of palette values, not new hues.
+  // Small filled things with white content (selected chip or pill, badge,
+  // sent bubble, small button) use the deep pink `primaryAction`, 5.2:1 with
+  // white. Only the big CTA (a `md` primary Button, label 19 bold = WCAG
+  // large text) takes the exact brand pink `brandAction`, where 3:1 is the
+  // bar and white on it is 3.4:1. `primary` stays decoration elsewhere; a
   // layout guard enforces it. Disabled is the neutral fill the palette keeps
   // for it, with a muted label, so it never reads as enabled.
   primaryAction: palette.primaryDark,
+  brandAction: palette.primary,
+  // "Live" surfaces: the on-shift cards and banner, for mother and nanny.
+  // Plum, so a running shift stands out without a hue from outside the brand
+  // (they were dark green). Yellow marks what is live: the label, the dot,
+  // the progress fill (6.9:1 on plum); secondary text is the pink tile (9:1).
+  liveSurface: palette.textPrimary,
+  onLiveSurface: palette.white,
+  onLiveSurfaceMuted: palette.taupe,
+  liveAccent: palette.gold,
   onPrimaryAction: palette.white,
   actionDisabled: palette.neutralLight,
   onActionDisabled: palette.textMuted,

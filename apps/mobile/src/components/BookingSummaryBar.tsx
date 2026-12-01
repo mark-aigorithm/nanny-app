@@ -130,7 +130,7 @@ export default function BookingSummaryBar({
         {loading ? (
           <ActivityIndicator color={colors.white} />
         ) : (
-          <Text style={styles.ctaText}>{ctaLabel}</Text>
+          <Text style={[styles.ctaText, disabled && styles.ctaTextDisabled]}>{ctaLabel}</Text>
         )}
       </Pressable>
     </View>

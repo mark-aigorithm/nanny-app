@@ -80,7 +80,7 @@ const styles = StyleSheet.create({
   },
   sub: {
     ...typeScale.bodySm,
-    color: colors.successLight,
+    color: colors.onLiveSurfaceMuted,
   },
   headSub: {
     flexShrink: 1,
@@ -88,7 +88,8 @@ const styles = StyleSheet.create({
   track: {
     height: 8,
     borderRadius: borderRadius.full,
-    backgroundColor: colors.overlayLight,
+    // A pink tint reads on the plum card; a dark overlay vanished into it.
+    backgroundColor: colors.primaryMuted,
     justifyContent: 'center',
   },
   fill: {
@@ -97,7 +98,7 @@ const styles = StyleSheet.create({
     top: 0,
     bottom: 0,
     borderRadius: borderRadius.full,
-    backgroundColor: colors.successLight,
+    backgroundColor: colors.liveAccent,
   },
   tick: {
     position: 'absolute',
@@ -105,7 +106,7 @@ const styles = StyleSheet.create({
     height: 6,
     marginLeft: -3,
     borderRadius: 3,
-    backgroundColor: colors.successDark,
+    backgroundColor: colors.onLiveSurfaceMuted,
   },
   now: {
     position: 'absolute',
@@ -115,7 +116,7 @@ const styles = StyleSheet.create({
     borderRadius: NOW_DOT / 2,
     backgroundColor: colors.white,
     borderWidth: 3,
-    borderColor: colors.liveGreen,
+    borderColor: colors.liveAccent,
   },
   progressFoot: {
     flexDirection: 'row',

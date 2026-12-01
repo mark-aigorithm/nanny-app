@@ -7,7 +7,7 @@ description: Use when building, restyling, or reviewing any NannyApp mobile (Exp
 
 ## Overview
 
-NannyApp's mobile UI has a specific look: **warm, calm, soft, and rounded** — a sage-and-taupe palette on a cream background, Manrope type, gentle shadows, and pill-shaped controls. New UI must feel like it already lived in the app. This skill captures that aesthetic and the workflow to match it.
+NannyApp's mobile UI has a specific look: **warm, calm, soft, and rounded** — the Mom's Hub pink-and-plum palette on a blush background, Manrope type, gentle shadows, and pill-shaped controls. New UI must feel like it already lived in the app. This skill captures that aesthetic and the workflow to match it.
 
 **Core principle:** Reuse before you build, and token before you type a value. Every visual choice already has an answer in `@mobile/theme` or `@mobile/components/ui` — find it before inventing.
 
@@ -19,21 +19,24 @@ The feeling is a boutique childcare brand, not a tech dashboard. Aim for **warm,
 
 | Do | Don't |
 |---|---|
-| Warm cream/taupe/sage neutrals | Cool grays, pure white fields, neon |
+| Blush, pink-tile and peach fills; plum text | Cool grays, pure black text, neon |
 | Generous rounding (14–24px), pill controls | Sharp or 4px corners |
 | Soft, low-opacity shadows (`shadows.sm`) | Heavy/dark drop shadows, hard borders |
 | Airy spacing, `gap`-based layout | Cramped, dense, edge-to-edge clutter |
-| Green as the single accent | Multiple competing bright accents |
+| Pink as the single accent (yellow only for points/promos/ratings) | Multiple competing bright accents |
 | Muted tints for icon backgrounds | Fully saturated fills behind icons |
 
 ## Palette at a glance (see `theme/colors.ts` for all tokens)
 
-- **Primary accent:** the deep sage `colors.primaryDark` `#556251` — text, links, icons, spinners, selected borders, indicators, progress, and the Mom's Hub wordmark. Tint `colors.primaryMuted`. The light sage `colors.primary` `#97a591` is decoration only (background blobs, gradients); a layout guard fails on any other use.
-- **Filled actions:** white on sage is 2.59:1, so anything filled that carries white text or a white icon (CTA, selected chip or pill, badge, sent bubble) uses `colors.primaryAction` (deep sage, 6.5:1) with `colors.onPrimaryAction`; disabled uses `colors.actionDisabled` / `onActionDisabled`.
-- **Surfaces:** `colors.background` `#fdfaf8` (canonical cream — never `#fcf9f7`), `colors.surface` white cards, `colors.surfaceMuted` image placeholders.
-- **Warm neutrals:** `colors.taupe`, `colors.taupeLight`, `colors.warmBorder`, `colors.surfaceMuted` — chips, dividers, fills.
-- **Text:** `colors.textPrimary`/`textDark` (headings), `colors.textSecondary` (body), `colors.textMuted` (meta/placeholder).
-- **Semantic:** `colors.success`, `colors.error`, `colors.gold` (ratings). Use sparingly.
+Brand: pink `#f94573`, plum `#65123d`, yellow `#ffb410`, blush `#f7e8eb` (Moms Hub visual identity, Dec 2026). Token names predate the rebrand; `colors.ts` comments say what each is now.
+
+- **Accent:** the deep pink `colors.primaryDark` `#cf2657` — links, icons, spinners, selected borders, indicators, progress. Tint `colors.primaryMuted`. The brand pink `colors.primary` is decoration only (background blobs, gradients); a layout guard fails on any other use.
+- **Filled actions:** the big CTA (`Button` primary, `md`) is the exact brand pink `colors.brandAction` with a 19-bold label (WCAG large text, 3.4:1). Anything smaller that is filled and carries white text or a white icon (small button, selected chip or pill, badge, sent bubble) uses `colors.primaryAction` (deep pink, 5.2:1) with `colors.onPrimaryAction`; disabled uses `colors.actionDisabled` / `onActionDisabled`.
+- **Surfaces:** `colors.background` `#fdf2f6` blush page, `colors.surface` white cards, `colors.surfaceMuted` light pink (placeholders, unselected chips, icon circles).
+- **Fills:** `colors.taupe` pink tile (Account/Services tiles, chips), `colors.warmLight` peach (inputs, steppers, the "Book a Nanny" card, avatar), `colors.warmBorder` pink border.
+- **Text:** plum — `colors.textPrimary` `#65123d` (headings), `colors.textSecondary` (body), `colors.textMuted` (meta/placeholder).
+- **Yellow:** `colors.gold` `#ffb410` for ratings, Care Points and progress fills; `colors.tintYellow` for promo/info pills with `colors.tintAmber` text on them.
+- **Semantic:** `colors.success`, `colors.error`. Use sparingly.
 
 **When a token doesn't exist for what you need, pick the closest existing one — do not invent a hex/rgba value.**
 
@@ -115,7 +118,7 @@ Only build a bespoke element when nothing above fits. When you do, mirror the ex
 3. Compose from `@mobile/components/ui` first; reach for raw views only for layout.
 4. Use `gap`-based vertical rhythm; horizontal padding is `screenPadding`; the bottom uses the
    clearance token that matches the screen's nav (see the padding & clearance table).
-5. One sage accent per screen; everything else warm-neutral. Let whitespace carry the design.
+5. One pink accent per screen; everything else blush, pink tile or peach. Let whitespace carry the design.
 
 ## Common mistakes
 

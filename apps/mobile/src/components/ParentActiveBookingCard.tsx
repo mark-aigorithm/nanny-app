@@ -195,7 +195,8 @@ export default function ParentActiveBookingCard() {
           <Animated.View
             style={[
               styles.halo,
-              { backgroundColor: look.dark ? colors.liveGreen : colors.primaryDark },
+              // On the deep-pink card the halo is the brand yellow (decoration only).
+              { backgroundColor: look.dark ? colors.gold : colors.primaryDark },
               { transform: [{ scale: haloScale }], opacity: haloOpacity },
             ]}
           />
@@ -208,7 +209,8 @@ export default function ParentActiveBookingCard() {
       </View>
 
       <View style={styles.content}>
-        <Text style={[styles.eyebrow, { color: look.dark ? colors.liveGreen : colors.primaryDark }]}>
+        {/* White on the deep-pink card: 5.2:1 (green and yellow were ~3:1). */}
+        <Text style={[styles.eyebrow, { color: look.dark ? colors.white : colors.primaryDark }]}>
           {look.eyebrow}
         </Text>
         <Text style={[styles.title, { color: textColor }]} numberOfLines={2}>

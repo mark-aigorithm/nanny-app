@@ -37,12 +37,16 @@ export const styles = StyleSheet.create({
     paddingVertical: spacing.sm,
   },
   postButtonDisabled: {
-    backgroundColor: colors.neutralLight,
+    backgroundColor: colors.actionDisabled,
   },
   postButtonText: {
     fontFamily: fontFamily.bold,
     fontSize: 14,
-    color: colors.white,
+    color: colors.onPrimaryAction,
+  },
+  // White on the pale disabled fill was unreadable; the shared disabled pair.
+  postButtonTextDisabled: {
+    color: colors.onActionDisabled,
   },
 
   scroll: {

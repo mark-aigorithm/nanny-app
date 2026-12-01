@@ -490,7 +490,7 @@ export default function BookingStep1Screen() {
                 activeOpacity={0.7}
                 disabled={promoDisabled}
               >
-                <Text style={styles.promoApplyText}>
+                <Text style={[styles.promoApplyText, promoDisabled && styles.promoApplyTextDisabled]}>
                   {validatePromo.isPending ? '…' : 'Apply'}
                 </Text>
               </TouchableOpacity>

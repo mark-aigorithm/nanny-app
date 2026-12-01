@@ -163,7 +163,7 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: colors.successDark,
+    backgroundColor: colors.liveSurface,
     borderRadius: borderRadius.xl,
     paddingVertical: spacing.md,
     paddingHorizontal: spacing.lg,
@@ -190,13 +190,13 @@ const styles = StyleSheet.create({
     width: 14,
     height: 14,
     borderRadius: 7,
-    backgroundColor: colors.liveGreen,
+    backgroundColor: colors.liveAccent,
   },
   liveDot: {
     width: 10,
     height: 10,
     borderRadius: 5,
-    backgroundColor: colors.liveGreen,
+    backgroundColor: colors.liveAccent,
   },
   content: {
     flex: 1,
@@ -214,7 +214,7 @@ const styles = StyleSheet.create({
     fontFamily: fontFamily.extraBold,
     fontSize: 10,
     letterSpacing: 1.2,
-    color: colors.liveGreen,
+    color: colors.liveAccent,
   },
   eyebrowDivider: {
     width: 3,
