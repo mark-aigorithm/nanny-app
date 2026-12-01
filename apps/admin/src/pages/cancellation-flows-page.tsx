@@ -40,7 +40,7 @@ export function CancellationFlowsPage() {
         <header className="qa-header">
           <div>
             <h1 className="admin-logo">
-              NannyNow <span>Cancellation flows</span>
+              Mom's Hub <span>Cancellation flows</span>
             </h1>
             <p className="qa-subtitle">
               What happens to the mother&rsquo;s prepaid package hours, Care Points, promo code and

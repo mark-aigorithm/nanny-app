@@ -29,7 +29,7 @@ type Props = {
 };
 
 /** Platform-authored listings are shown as the brand, never as the admin. */
-const OFFICIAL_SELLER_NAME = 'NannyNow';
+const OFFICIAL_SELLER_NAME = "Mom's Hub";
 
 /** The calendar-page tile on an event: "OCT" over "14". */
 function EventDateTile({ iso }: { iso: string | null }) {

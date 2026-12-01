@@ -77,7 +77,7 @@ export function CommunityPage() {
     <section>
       <PageHeader
         title="Community"
-        subtitle="Review what mothers post before it reaches the feed, and post events, Q&A and listings as NannyNow."
+        subtitle="Review what mothers post before it reaches the feed, and post events, Q&A and listings as Mom's Hub."
         action={
           canManage && (
             <Menu
@@ -117,7 +117,7 @@ export function CommunityPage() {
       <p className="panel-lead">
         New and edited posts wait here until you approve them. Rejecting one sends the author the
         reason so she can fix it and resubmit — and takes a live post straight out of the feed.
-        Posts you publish here go live at once as NannyNow.
+        Posts you publish here go live at once as Mom's Hub.
       </p>
 
       <div className="filter-bar">

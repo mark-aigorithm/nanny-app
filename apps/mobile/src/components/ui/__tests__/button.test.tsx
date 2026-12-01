@@ -17,11 +17,21 @@ function rendered(title: string) {
 }
 
 describe('Button', () => {
-  // UI-sweep rule: "An enabled button never looks disabled … at least 4.5:1".
-  it('gives the enabled primary label at least 4.5:1 on its fill', () => {
+  // UI-sweep rule: "An enabled button never looks disabled". The big CTA is the
+  // brand pink with a WCAG large-text label (≥18.66 bold), so 3:1 is its bar.
+  it('gives the big primary CTA the brand pink with a large label at 3:1 or more', () => {
     render(<Button title="Submit" onPress={() => undefined} />);
     const { style, label } = rendered('Submit');
     expect(style.opacity ?? 1).toBe(1);
+    expect(style.backgroundColor).toBe(colors.brandAction);
+    expect(label.fontSize).toBeGreaterThanOrEqual(18.66);
+    expect(contrast(label.color as string, style.backgroundColor as string)).toBeGreaterThanOrEqual(3);
+  });
+
+  it('gives a small primary the deep pink with at least 4.5:1', () => {
+    render(<Button title="Apply" size="sm" onPress={() => undefined} />);
+    const { style, label } = rendered('Apply');
+    expect(style.backgroundColor).toBe(colors.primaryAction);
     expect(contrast(label.color as string, style.backgroundColor as string)).toBeGreaterThanOrEqual(4.5);
   });
 
@@ -30,7 +40,7 @@ describe('Button', () => {
   it('keeps the enabled primary fill while loading, even when also disabled', () => {
     render(<Button title="Save" disabled loading onPress={() => undefined} />);
     const style = StyleSheet.flatten(screen.getByRole('button', { name: 'Save' }).props.style);
-    expect(style.backgroundColor).toBe(colors.primaryAction);
+    expect(style.backgroundColor).toBe(colors.brandAction);
     expect(style.opacity ?? 1).toBe(1);
   });
 

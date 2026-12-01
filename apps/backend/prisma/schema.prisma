@@ -1282,7 +1282,7 @@ model CommunityPost {
   reviewedAt       DateTime?            @map("reviewed_at")
   reviewedById     Int?                 @map("reviewed_by_id")
   reviewedBy       User?                @relation("PostReviewer", fields: [reviewedById], references: [id])
-  /// Platform-authored listing ("Sold by NannyNow"): skips review and is
+  /// Platform-authored listing ("Sold by Mom's Hub"): skips review and is
   /// pinned above seller listings in the marketplace feed.
   isOfficial       Boolean              @default(false) @map("is_official")
   /// Official listings only — the number buyers call/WhatsApp instead of

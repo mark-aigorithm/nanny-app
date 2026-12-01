@@ -157,7 +157,7 @@ export function AdminLayout() {
       >
         <div className="admin-sidebar-head">
           <h1 className="admin-logo">
-            NannyNow <span>Admin</span>
+            Mom's Hub <span>Admin</span>
           </h1>
           <button
             type="button"
@@ -232,7 +232,7 @@ export function AdminLayout() {
           </button>
           {/* Shown only in the mobile app bar, where the sidebar's logo is off-canvas. */}
           <span className="topbar-brand" aria-hidden>
-            NannyNow <span>Admin</span>
+            Mom's Hub <span>Admin</span>
           </span>
           <NotificationBell />
         </header>

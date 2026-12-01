@@ -9,7 +9,7 @@ appId: com.nannyapp.mobile
 ---
 - runFlow: ../_launch.yaml
 
-- assertVisible: 'Welcome to NannyNow'
+- assertVisible: "Welcome to Mom's Hub"
 # Reset now sits on the front door itself.
 - tapOn: 'Forgot password\?'
 - extendedWaitUntil:
@@ -66,7 +66,7 @@ appId: com.nannyapp.mobile
     timeout: 30000
 - tapOn: 'Sign out'
 - extendedWaitUntil:
-    visible: 'Welcome to NannyNow'
+    visible: "Welcome to Mom's Hub"
     timeout: 30000
 
 - runFlow:

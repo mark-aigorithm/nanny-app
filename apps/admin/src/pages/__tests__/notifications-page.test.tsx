@@ -44,7 +44,7 @@ const WINBACK: NotificationTemplateListItem = {
 const WELCOME: NotificationTemplateListItem = {
   id: 5,
   name: 'Welcome',
-  title: 'Welcome to NannyNow',
+  title: "Welcome to Mom's Hub",
   channel: 'IN_APP',
   targetType: null,
   linkLabel: null,

@@ -204,7 +204,7 @@ export async function applyReferralCode(params: {
     await notifyReferral(
       referee.id,
       NotificationType.REFERRAL_JOINED,
-      'Welcome to NannyNow',
+      "Welcome to Mom's Hub",
       `${points} Care Points are waiting in your wallet, thanks to ${referrer.firstName}.`,
     );
   }
@@ -323,7 +323,7 @@ async function creditPoints(
 
 function buildShareMessage(code: string, refereePoints: number): string {
   return (
-    `I've been using NannyNow to book trusted childcare. ` +
+    `I've been using Mom's Hub to book trusted childcare. ` +
     `Use my code ${code} when you sign up and you'll start with ${refereePoints} Care Points ` +
     `— that's free care time on your first booking.`
   );

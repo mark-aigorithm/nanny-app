@@ -148,7 +148,7 @@ type OfficialPostFormModalProps = {
 };
 
 /**
- * Publish an official event, Q&A or listing as NannyNow, or edit one. A new post
+ * Publish an official event, Q&A or listing as Mom's Hub, or edit one. A new post
  * goes live at once (an admin wrote it, so it never enters the review queue),
  * and an edit never re-enters review either. Listings are pinned in the
  * marketplace feed; events and Q&A sit by date, badged Official.

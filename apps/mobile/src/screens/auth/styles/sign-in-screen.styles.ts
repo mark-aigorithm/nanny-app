@@ -53,10 +53,10 @@ export const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   // The wordmark alone, as on every other screen that carries the brand.
-  brandName: {
-    ...typeScale.headingMd,
-    letterSpacing: -0.5,
-    color: colors.primaryDark,
+  // The horizontal Mom's Hub logo (assets/logo-horizontal.png, 260×120 at 3×).
+  brandLogo: {
+    height: 40,
+    width: 87,
   },
   // Guest browsing — deliberately quieter than every sign-in route.
   skipLink: {
@@ -191,7 +191,7 @@ export const styles = StyleSheet.create({
     gap: spacing.xl,
   },
 
-  // "New to NannyNow? Create an account" — pinned to the foot.
+  // "New to Mom's Hub? Create an account" — pinned to the foot.
   signUpRow: {
     marginTop: 'auto',
     paddingTop: spacing['3xl'],

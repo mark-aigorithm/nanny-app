@@ -72,17 +72,17 @@ type TemplateDefs = {
 
 const TEMPLATES: TemplateDefs = {
   RECEIPT: {
-    subject: (v) => `Your Nanny Now receipt — booking #${v.bookingId}`,
+    subject: (v) => `Your Mom's Hub receipt — booking #${v.bookingId}`,
     bodyFile: 'receipt.html',
-    footerNote: 'This is an automated receipt from Nanny Now. Please keep it for your records.',
+    footerNote: "This is an automated receipt from Mom's Hub. Please keep it for your records.",
   },
   EMAIL_VERIFICATION: {
     // The code is deliberately not in the subject: subject lines show up in
     // notification previews on a locked screen, which is not where a
     // one-time code belongs.
-    subject: () => 'Confirm your email for Nanny Now',
+    subject: () => "Confirm your email for Mom's Hub",
     bodyFile: 'email-verification.html',
-    footerNote: "You're receiving this because this address was entered in the Nanny Now app.",
+    footerNote: "You're receiving this because this address was entered in the Mom's Hub app.",
   },
 };
 
@@ -126,7 +126,7 @@ const FIREBASE_TEMPLATES: Record<
   { subject: string; bodyFile: string; footerNote: string }
 > = {
   PASSWORD_RESET: {
-    subject: 'Reset your Nanny Now password',
+    subject: "Reset your Mom's Hub password",
     bodyFile: 'password-reset.html',
     footerNote: "You're receiving this because a password reset was requested for this address.",
   },

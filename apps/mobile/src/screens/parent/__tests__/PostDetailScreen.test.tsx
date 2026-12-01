@@ -77,11 +77,11 @@ describe('PostDetailScreen — marketplace CTA', () => {
       makeListing({ isOfficial: true, contactPhone: '+201001234567' }),
     );
 
-    await waitFor(() => expect(getByText('Contact NannyNow')).toBeTruthy());
+    await waitFor(() => expect(getByText("Contact Mom's Hub")).toBeTruthy());
     // No seller inbox exists for a platform listing.
     expect(queryByText('Message seller')).toBeNull();
 
-    fireEvent.press(getByText('Contact NannyNow'));
+    fireEvent.press(getByText("Contact Mom's Hub"));
 
     await waitFor(() =>
       expect(Linking.openURL).toHaveBeenCalledWith('https://wa.me/201001234567'),
@@ -92,6 +92,6 @@ describe('PostDetailScreen — marketplace CTA', () => {
     const { getByText, queryByText } = renderScreen(makeListing());
 
     await waitFor(() => expect(getByText('Message seller')).toBeTruthy());
-    expect(queryByText('Contact NannyNow')).toBeNull();
+    expect(queryByText("Contact Mom's Hub")).toBeNull();
   });
 });

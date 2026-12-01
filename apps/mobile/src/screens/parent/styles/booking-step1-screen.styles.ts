@@ -148,12 +148,17 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  // The shared disabled pair (as Button uses): white on a pale fill read as a
+  // faded enabled button.
   promoApplyBtnDisabled: {
-    backgroundColor: colors.taupe,
+    backgroundColor: colors.actionDisabled,
   },
   promoApplyText: {
     ...typeScale.labelMd,
-    color: colors.white,
+    color: colors.onPrimaryAction,
+  },
+  promoApplyTextDisabled: {
+    color: colors.onActionDisabled,
   },
   promoChip: {
     flexDirection: 'row',

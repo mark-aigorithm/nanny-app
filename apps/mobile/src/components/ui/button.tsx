@@ -34,6 +34,9 @@ const VARIANT_STYLES: Record<ButtonVariant, { bg: string; text: string; border?:
   destructive: { bg: colors.error, text: colors.white },
 };
 
+/** WCAG "large text" is 14pt bold = 18.66px; the brand-pink CTA label must reach it. */
+export const BRAND_CTA_FONT_SIZE = 19;
+
 export default function Button({
   title,
   onPress,
@@ -52,11 +55,17 @@ export default function Button({
   // A form that is submitting passes `disabled` and `loading` together; that is
   // busy, not unavailable, so it keeps the enabled fill behind the spinner.
   const primaryDisabled = variant === 'primary' && disabled && !loading;
+  // The big CTA wears the exact brand pink. White on it is 3.4:1, which WCAG
+  // accepts only for large text, so its label is 19 bold (large is 18.66px
+  // bold). A small primary keeps the deep pink `primaryAction` (5.2:1).
+  const brandCta = variant === 'primary' && size === 'md' && !primaryDisabled;
   const variantStyle = primaryDisabled
     ? { bg: colors.actionDisabled, text: colors.onActionDisabled, border: undefined }
-    : VARIANT_STYLES[variant];
+    : brandCta
+      ? { bg: colors.brandAction, text: colors.onPrimaryAction, border: undefined }
+      : VARIANT_STYLES[variant];
   const minHeight = size === 'md' ? 56 : 40;
-  const fontSize = size === 'md' ? 16 : 14;
+  const fontSize = brandCta ? BRAND_CTA_FONT_SIZE : size === 'md' ? 16 : 14;
   const iconSize = size === 'md' ? 20 : 16;
 
   return (

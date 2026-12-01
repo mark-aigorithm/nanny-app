@@ -136,14 +136,14 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.xs,
-    backgroundColor: 'rgba(106,155,106,0.1)',
+    backgroundColor: colors.successLight,
     paddingHorizontal: 10,
     paddingVertical: 6,
     borderRadius: borderRadius.full,
   },
   confirmedText: {
     ...typeScale.captionBold,
-    color: colors.success,
+    color: colors.successText,
   },
 
   // Date divider

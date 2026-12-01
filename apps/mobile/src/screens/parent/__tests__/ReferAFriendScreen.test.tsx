@@ -21,7 +21,7 @@ import ReferAFriendScreen from '@mobile/screens/parent/ReferAFriendScreen';
 
 const SUMMARY: ReferralSummary = {
   code: 'MONA-7Q2X',
-  shareMessage: 'Join me on NannyNow with MONA-7Q2X',
+  shareMessage: "Join me on Mom's Hub with MONA-7Q2X",
   enabled: true,
   referrerPoints: 200,
   refereePoints: 100,

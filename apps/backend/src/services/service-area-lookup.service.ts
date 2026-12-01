@@ -20,7 +20,7 @@ import { AppError, errors } from '@backend/lib/errors';
  */
 
 const NOMINATIM_SEARCH = 'https://nominatim.openstreetmap.org/search';
-const USER_AGENT = 'NannyNow-admin/1.0 (service-area lookup)';
+const USER_AGENT = 'MomsHub-admin/1.0 (service-area lookup)';
 const MIN_INTERVAL_MS = 1_100;
 const TIMEOUT_MS = 10_000;
 const UNAVAILABLE =

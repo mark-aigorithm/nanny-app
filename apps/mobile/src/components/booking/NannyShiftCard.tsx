@@ -60,7 +60,7 @@ export function NannyShiftCard({ booking }: { booking: BookingResponse }) {
         onPress={() => router.push('/(nanny)/care-log' as never)}
         accessibilityRole="button"
       >
-        <Ionicons name="document-text-outline" size={20} color={colors.successDark} />
+        <Ionicons name="document-text-outline" size={20} color={colors.liveSurface} />
         <Text style={styles.primaryActionText}>Open care log</Text>
       </PressableScale>
 
@@ -88,7 +88,7 @@ export function NannyShiftCard({ booking }: { booking: BookingResponse }) {
 const styles = StyleSheet.create({
   // The same green card as the mother's LiveShiftCard.
   card: {
-    backgroundColor: colors.successDark,
+    backgroundColor: colors.liveSurface,
     borderRadius: borderRadius['2xl'],
     padding: spacing.xl,
     gap: spacing.xl,
@@ -106,9 +106,9 @@ const styles = StyleSheet.create({
     width: 14,
     height: 14,
     borderRadius: 7,
-    backgroundColor: colors.liveGreen,
+    backgroundColor: colors.liveAccent,
     borderWidth: 2.5,
-    borderColor: colors.successDark,
+    borderColor: colors.liveSurface,
   },
   who: {
     flex: 1,
@@ -116,7 +116,7 @@ const styles = StyleSheet.create({
   },
   live: {
     ...typeScale.captionBold,
-    color: colors.liveGreen,
+    color: colors.liveAccent,
   },
   name: {
     ...typeScale.headingMd,
@@ -124,7 +124,7 @@ const styles = StyleSheet.create({
   },
   sub: {
     ...typeScale.bodySm,
-    color: colors.successLight,
+    color: colors.onLiveSurfaceMuted,
   },
   primaryAction: {
     minHeight: 52,
@@ -138,7 +138,7 @@ const styles = StyleSheet.create({
   },
   primaryActionText: {
     ...typeScale.labelLg,
-    color: colors.successDark,
+    color: colors.liveSurface,
     flexShrink: 1,
   },
   footer: {

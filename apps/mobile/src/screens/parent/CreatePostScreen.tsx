@@ -277,7 +277,9 @@ export default function CreatePostScreen() {
           {submitting ? (
             <ActivityIndicator color={colors.white} size="small" />
           ) : (
-            <Text style={styles.postButtonText}>{editingId ? 'Resubmit' : 'Post'}</Text>
+            <Text style={[styles.postButtonText, (!canPost || submitting) && styles.postButtonTextDisabled]}>
+              {editingId ? 'Resubmit' : 'Post'}
+            </Text>
           )}
         </Pressable>
       </View>

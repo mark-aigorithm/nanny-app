@@ -287,7 +287,7 @@ export async function approveNanny(id: number): Promise<AdminNanny> {
   });
 
   const title = 'Your profile is approved!';
-  const body = 'Welcome to NannyNow — you can now sign in and start receiving bookings.';
+  const body = "Welcome to Mom's Hub — you can now sign in and start receiving bookings.";
   await createInAppNotification({
     userId: profile.user.id,
     type: 'NANNY_APPROVED',

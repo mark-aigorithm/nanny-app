@@ -33,7 +33,7 @@ function makeListing(overrides: Partial<CommunityPostResponse> = {}): CommunityP
 }
 
 describe('PostCard — marketplace listings', () => {
-  it('shows an official listing as NannyNow with the Official badge', () => {
+  it("shows an official listing as Mom's Hub with the Official badge", () => {
     const { getByText, queryByText } = render(
       <PostCard
         post={makeListing({
@@ -44,7 +44,7 @@ describe('PostCard — marketplace listings', () => {
       />,
     );
 
-    expect(getByText('NannyNow')).toBeTruthy();
+    expect(getByText("Mom's Hub")).toBeTruthy();
     expect(getByText('Official')).toBeTruthy();
     expect(queryByText('Admin User')).toBeNull();
   });

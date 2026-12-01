@@ -1,9 +1,9 @@
 ---
 name: nanny-app-admin-design
-description: Use when building, restyling, or reviewing any NannyNow admin web app (apps/admin — React + Vite) screen or component — anything touching admin visual layout, colors, typography, tables, forms, filters, menus, modals, toasts, loading/error states, or dashboard reporting, so new UI looks native to the admin console.
+description: Use when building, restyling, or reviewing any Mom's Hub admin web app (apps/admin — React + Vite) screen or component — anything touching admin visual layout, colors, typography, tables, forms, filters, menus, modals, toasts, loading/error states, or dashboard reporting, so new UI looks native to the admin console.
 ---
 
-# NannyNow Admin Design Language
+# Mom's Hub Admin Design Language
 
 ## Overview
 

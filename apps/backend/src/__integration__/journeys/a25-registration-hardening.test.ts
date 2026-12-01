@@ -92,7 +92,7 @@ describe('A25 — registration refuses what it cannot trust', () => {
     const response = await register(token, { ...body, dateOfBirth: seventeen });
 
     expect(response.status).toBe(400);
-    expect(response.body.error).toContain('You must be at least 18 to use NannyNow.');
+    expect(response.body.error).toContain("You must be at least 18 to use Mom's Hub.");
     expect(await prisma.user.count({ where: { phone } })).toBe(0);
   });
 

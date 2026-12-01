@@ -255,7 +255,7 @@ export function QaChecklistPage() {
         <header className="qa-header">
           <div>
             <h1 className="admin-logo">
-              NannyNow <span>Release test</span>
+              Mom's Hub <span>Release test</span>
             </h1>
             <p className="qa-subtitle">
               Every journey in the app, ordered by how often it happens in real life. Walk them in

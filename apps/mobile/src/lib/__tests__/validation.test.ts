@@ -33,6 +33,6 @@ describe('validateDob', () => {
   });
 
   it('refuses someone who turns 18 tomorrow, in the API’s own words', () => {
-    expect(validateDob('09/25/2008', today)).toBe('You must be at least 18 to use NannyNow.');
+    expect(validateDob('09/25/2008', today)).toBe("You must be at least 18 to use Mom's Hub.");
   });
 });

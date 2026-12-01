@@ -85,7 +85,7 @@ All visual constants are centralized in `src/theme/` and imported via `@mobile/t
 - **NEVER hand-write shadow properties** — use `...shadows.sm | md | lg` spreads
 - Use `spacing.xxx` for margins, padding, and gaps where an exact token match exists
 - Use `borderRadius.xxx` for corner radii where an exact token match exists
-- The canonical background color is `colors.background` (`#fdfaf8`). Never use `#fcf9f7`.
+- The canonical background color is `colors.background` (the blush `#fdf2f6`). The palette is the Mom's Hub identity (pink `#f94573`, plum `#65123d`, yellow `#ffb410`, blush `#f7e8eb`); token names like `taupe`/`warmLight` predate it — see the comments in `colors.ts` for what each is now.
 - **When improvising or filling in missing parts of a screen, ONLY use colors that already exist in `colors.ts`.** Do not invent new color values or add ad-hoc rgba/hex literals to work around a missing token. If no existing token fits, pick the closest one — do not create a new token without explicit instruction.
 
 **Theme files:**
@@ -283,18 +283,19 @@ visible.
 - **One formatter per kind of value.** Dates, times, phone numbers and countdowns each go through a
   single helper. A countdown carries units ("15 min left"); never a bare `15:28`, which reads as a
   clock time.
-- **An enabled button never looks disabled.** A primary CTA uses the full-strength primary fill with
-  text contrast of at least 4.5:1. The pale sage/beige look is reserved for `disabled`, which also
-  sets `accessibilityState={{ disabled: true }}`.
-  - The shared `Button` does this through tokens: `colors.primaryAction` (the deep sage
-    `primaryDark`, white 6.5:1) when enabled, `colors.actionDisabled` / `onActionDisabled` when
-    disabled. The sage `colors.primary` stays the brand accent, but white on it is only 2.59:1, so
-    never fill a CTA with it; a hand-rolled CTA should use `<Button>` or these tokens.
-  - One accent, the deep sage. Text, icons, spinners, selected borders, radio dots, progress
-    bars, switch tracks and the wordmark all use `colors.primaryDark`; a fill with content on it
-    (selected chip, badge, sent bubble) uses `colors.primaryAction`. Sage `colors.primary` is
-    2.49:1 on cream and read as disabled next to the deep sage, so it is kept only for pure
-    decoration: the blurred background blobs and the sage→deep gradients. `colors.primaryMuted`
+- **An enabled button never looks disabled.** A primary CTA uses a full-strength pink fill. The
+  pale look is reserved for `disabled`, which also sets `accessibilityState={{ disabled: true }}`.
+  - The shared `Button` does this through tokens. The big CTA (`size="md"` primary) is the exact
+    brand pink `colors.brandAction` with a 19-bold label: white on it is 3.4:1, which WCAG accepts
+    only for large text (≥18.66px bold), so never put a smaller label on it. Everything smaller —
+    a `sm` primary, a selected chip or pill, a badge, a sent bubble — uses the deep pink
+    `colors.primaryAction` (white 5.2:1). Disabled is `colors.actionDisabled` / `onActionDisabled`.
+    A hand-rolled CTA should use `<Button>` or these tokens.
+  - One accent, the deep pink `colors.primaryDark` (5.2:1 on white, 4.7:1 on the blush page):
+    text links, icons, spinners, selected borders, radio dots, progress bars, switch tracks.
+    Headings and body text are plum (`textPrimary` and friends). The brand pink `colors.primary`
+    is 3.4:1 with white and too light for small text, so outside `brandAction` it is kept for pure
+    decoration: the blurred background blobs and the pink→deep gradients. `colors.primaryMuted`
     stays the soft tint. `layout-guards.test.ts` enforces it.
 - **Tap targets are at least 44dp,** text links included (Edit, Delete, Never mind): use
   `minHeight`/`hitSlop`. Icon-only buttons get an `accessibilityLabel`.
@@ -308,7 +309,7 @@ visible.
 - **Copy matches the screen.**
   - No total before the inputs that make it are chosen.
   - A request has one status name and one colour on Home, Activity and notifications. Success
-    green is for confirmed states only.
+    (the yellow tint with plum text) is for confirmed states only.
   - Copy that points at a control ("drag the pin") appears only when that control is rendered.
   - An empty state that asks the user to do something includes the button to do it.
   - A summary or review step repeats every choice made earlier, including the address.

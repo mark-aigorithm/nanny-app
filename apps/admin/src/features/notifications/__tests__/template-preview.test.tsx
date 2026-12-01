@@ -41,7 +41,7 @@ describe('TemplatePreview', () => {
     show('IN_APP');
     const preview = screen.getByRole('complementary', { name: 'Preview' });
     expect(within(preview).getByText('Inbox')).toBeInTheDocument();
-    expect(within(preview).queryByText('NannyNow')).not.toBeInTheDocument();
+    expect(within(preview).queryByText("Mom's Hub")).not.toBeInTheDocument();
     expect(within(preview).getByText('View package')).toBeInTheDocument();
   });
 });
