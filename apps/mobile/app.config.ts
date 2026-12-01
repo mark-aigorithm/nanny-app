@@ -49,8 +49,11 @@ const config: ExpoConfig = {
   version: '1.0.2',
   orientation: 'portrait',
   icon: './assets/icon.png',
+  // The native splash is the mark alone; SplashIntro (app/_layout.tsx) takes
+  // over from it pixel for pixel and brings in the wordmark. Both draw the same
+  // 1024 canvas at Expo's 200dp splash size, centred — change one, change both.
   splash: {
-    image: './assets/splash-logo.png',
+    image: './assets/splash-mark.png',
     resizeMode: 'contain',
     // colors.background (the blush page), so the splash hands over seamlessly.
     backgroundColor: '#fdf2f6',

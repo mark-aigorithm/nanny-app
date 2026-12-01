@@ -25,6 +25,7 @@ import {
 } from '@mobile/lib/queryClient';
 import { subscribeIsOffline } from '@mobile/lib/network';
 import OfflineGate from '@mobile/components/OfflineGate';
+import SplashIntro from '@mobile/components/SplashIntro';
 import UpdateGate from '@mobile/components/UpdateGate';
 import { auth } from '@mobile/lib/firebase';
 import { isAuthEmulator } from '@mobile/lib/socialAuth';
@@ -113,6 +114,9 @@ export default function RootLayout() {
         {/* Full-screen "you're offline" overlay — covers every area of the app
             while the device has no connection and lifts by itself. */}
         <OfflineGate />
+        {/* Launch intro: takes over from the native splash (hidden in the same
+            commit, below) and fades into the app. Last, so it sits on top. */}
+        <SplashIntro />
       </SafeAreaProvider>
     </QueryClientProvider>
   );

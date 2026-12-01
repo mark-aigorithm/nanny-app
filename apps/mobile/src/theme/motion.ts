@@ -24,4 +24,20 @@ export const motion = {
   staggerCap: 6,
   /** Distance (px) an entering element rises into place. */
   entranceOffset: 8,
+  /**
+   * The launch intro (SplashIntro): the mark gives one soft beat, the wordmark
+   * rises in under it, a short hold, then the page fades into the app.
+   * About 1.3 s in all; under Reduce Motion only the exit fade runs.
+   */
+  splash: {
+    beatScale: 1.08,
+    beatUp: 220,
+    beatDown: 320,
+    wordDelay: 160,
+    wordIn: 420,
+    wordRise: 16,
+    hold: 380,
+    exit: 320,
+    exitScale: 1.04,
+  },
 } as const;

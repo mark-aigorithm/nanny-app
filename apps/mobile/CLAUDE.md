@@ -139,6 +139,10 @@ Before creating any new visual pattern, check if an existing component covers it
   Reanimated is not installed, and `LayoutAnimation` is unsafe on the New Architecture.
 - Every animation honours the OS Reduce Motion setting via `useReducedMotion()`
   (`PressableScale`, `FadeInView`, the parent tab transitions and tab bar already do).
+- The launch intro is `SplashIntro` (mounted last in `app/_layout.tsx`): it opens exactly where the
+  native splash ends (`assets/splash-mark.png`, 200dp, centred), then brings in
+  `splash-wordmark.png`. Change the splash image or size and the intro must change with it; its
+  timings are `motion.splash`.
 - Haptics only through `@mobile/lib/haptics` (`hapticTap` for actions, `hapticSelect` for
   tabs/segments/chips) — usually via `PressableScale`'s `haptic` prop.
 - The parent tab screens are sibling `Tabs.Screen`s in `app/(parent)/(tabs)/`:
