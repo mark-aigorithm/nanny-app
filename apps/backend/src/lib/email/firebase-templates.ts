@@ -46,7 +46,7 @@ export function buildResetPasswordTemplate(): Required<
   Pick<FirebaseEmailTemplateConfig, 'senderDisplayName' | 'subject' | 'body' | 'bodyFormat'>
 > {
   const { subject, html } = renderFirebaseTemplate('PASSWORD_RESET');
-  return { senderDisplayName: 'Nanny Now', subject, body: html, bodyFormat: 'HTML' };
+  return { senderDisplayName: "Mom's Hub", subject, body: html, bodyFormat: 'HTML' };
 }
 
 function configUrl(projectId: string): string {

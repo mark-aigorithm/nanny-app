@@ -19,7 +19,7 @@ import { AGE_RANGES, AgeRangeSchema } from '../nanny';
 // age with the calendar.
 const TODAY = new Date(2026, 8, 24);
 
-const UNDERAGE = 'You must be at least 18 to use NannyNow.';
+const UNDERAGE = "You must be at least 18 to use Mom's Hub.";
 const INVALID = 'Please enter a valid date of birth.';
 
 /** An ISO date `years` before now — for the schema, which always uses the real today. */

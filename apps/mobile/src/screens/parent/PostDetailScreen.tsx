@@ -168,11 +168,11 @@ export default function PostDetailScreen() {
               style={styles.messageSellerButton}
               onPress={gate(
                 handleContactOfficial,
-                'Create your free account to contact NannyNow about this item.',
+                "Create your free account to contact Mom's Hub about this item.",
               )}
             >
               <Ionicons name="logo-whatsapp" size={18} color={colors.white} />
-              <Text style={styles.messageSellerButtonText}>Contact NannyNow</Text>
+              <Text style={styles.messageSellerButtonText}>Contact Mom's Hub</Text>
             </Pressable>
           ) : null}
 

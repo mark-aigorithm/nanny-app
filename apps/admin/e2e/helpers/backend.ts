@@ -838,7 +838,7 @@ export async function rejectPostAsAdmin(
 }
 
 /**
- * An official ("Sold by NannyNow") listing, created over HTTP rather than
+ * An official ("Sold by Mom's Hub") listing, created over HTTP rather than
  * through the console's New post → Listing form.
  *
  * The form is deliberately not driven: it uploads a photo to Firebase Storage,
@@ -849,12 +849,12 @@ export async function rejectPostAsAdmin(
  */
 export async function seedOfficialListing(adminToken: string): Promise<{ id: number; title: string }> {
   const { surname } = unique('official');
-  const title = `NannyNow Cot ${surname}`;
+  const title = `Mom's Hub Cot ${surname}`;
 
   const listing = (await call('POST', '/admin/community/official-posts', adminToken, {
     type: 'marketplace',
     title,
-    body: 'Sold by NannyNow. Seeded by the admin E2E suite.',
+    body: "Sold by Mom's Hub. Seeded by the admin E2E suite.",
     price: 2400,
     imageUrls: [LISTING_PHOTO],
     contactPhone: uniquePhone(),

@@ -25,7 +25,7 @@ describe('renderEmail RECEIPT', () => {
   it('builds the subject and substitutes every variable', () => {
     const { subject, html } = renderEmail('RECEIPT', baseVars);
 
-    expect(subject).toBe('Your Nanny Now receipt — booking #42');
+    expect(subject).toBe("Your Mom's Hub receipt — booking #42");
     expect(html).toContain('Sarah');
     expect(html).toContain('Mona Ali');
     expect(html).toContain('6 August 2026');
@@ -33,7 +33,7 @@ describe('renderEmail RECEIPT', () => {
     expect(html).toContain('12:00');
     expect(html).toContain('TXN-555');
     // Wrapped in the shared layout, so the brand chrome is present.
-    expect(html).toContain('Nanny Now');
+    expect(html).toContain("Mom's Hub");
     expect(html).not.toContain('NannyApp');
     expect(html).toContain('<!DOCTYPE html>');
   });
@@ -67,11 +67,11 @@ describe('renderEmail EMAIL_VERIFICATION', () => {
   it('renders the code, the expiry and the greeting inside the shared layout', () => {
     const { subject, html } = renderEmail('EMAIL_VERIFICATION', verificationVars);
 
-    expect(subject).toBe('Confirm your email for Nanny Now');
+    expect(subject).toBe("Confirm your email for Mom's Hub");
     expect(html).toContain('004821');
     expect(html).toContain('10 minutes');
     expect(html).toContain('Hi Sarah');
-    expect(html).toContain('Nanny Now');
+    expect(html).toContain("Mom's Hub");
     expect(html).toContain('<!DOCTYPE html>');
   });
 
@@ -102,22 +102,22 @@ describe('renderEmail EMAIL_VERIFICATION', () => {
 
 describe('layout footer', () => {
   it('calls a receipt a receipt', () => {
-    expect(renderEmail('RECEIPT', baseVars).html).toContain('automated receipt from Nanny Now');
+    expect(renderEmail('RECEIPT', baseVars).html).toContain('automated receipt from Mom&#x27;s Hub');
   });
 
   it('does not call the verification email a receipt', () => {
     const { html } = renderEmail('EMAIL_VERIFICATION', verificationVars);
 
     expect(html).not.toContain('receipt');
-    expect(html).toContain('this address was entered in the Nanny Now app');
+    expect(html).toContain('this address was entered in the Mom&#x27;s Hub app');
   });
 });
 
 describe('renderFirebaseTemplate PASSWORD_RESET', () => {
   const { subject, html } = renderFirebaseTemplate('PASSWORD_RESET');
 
-  it('uses the Nanny Now subject', () => {
-    expect(subject).toBe('Reset your Nanny Now password');
+  it("uses the Mom's Hub subject", () => {
+    expect(subject).toBe("Reset your Mom's Hub password");
   });
 
   it("keeps Firebase's placeholders intact for Firebase to fill in", () => {
@@ -129,7 +129,7 @@ describe('renderFirebaseTemplate PASSWORD_RESET', () => {
 
   it('sits in the shared layout with its own footer', () => {
     expect(html).toContain('<!DOCTYPE html>');
-    expect(html).toContain('Nanny Now');
+    expect(html).toContain("Mom's Hub");
     expect(html).toContain('a password reset was requested for this address');
     expect(html).not.toContain('receipt');
   });

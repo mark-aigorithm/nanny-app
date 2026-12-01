@@ -13,11 +13,11 @@ function respond(status: number, payload: unknown): ReturnType<FetchLike> {
 }
 
 describe('buildResetPasswordTemplate', () => {
-  it('is the branded HTML template, sent as Nanny Now', () => {
+  it("is the branded HTML template, sent as Mom's Hub", () => {
     const t = buildResetPasswordTemplate();
 
-    expect(t.senderDisplayName).toBe('Nanny Now');
-    expect(t.subject).toBe('Reset your Nanny Now password');
+    expect(t.senderDisplayName).toBe("Mom's Hub");
+    expect(t.subject).toBe("Reset your Mom's Hub password");
     expect(t.bodyFormat).toBe('HTML');
     expect(t.body).toContain('href="%LINK%"');
   });
@@ -45,7 +45,7 @@ describe('pushResetPasswordSender', () => {
   it('patches the sender name and nothing else', async () => {
     const fetch = jest.fn<ReturnType<FetchLike>, Parameters<FetchLike>>(() =>
       respond(200, {
-        notification: { sendEmail: { resetPasswordTemplate: { subject: 'Reset your Nanny Now password' } } },
+        notification: { sendEmail: { resetPasswordTemplate: { subject: "Reset your Mom's Hub password" } } },
       }),
     );
 
@@ -61,7 +61,7 @@ describe('pushResetPasswordSender', () => {
     const sent = JSON.parse(init?.body ?? '{}') as {
       notification: { sendEmail: { resetPasswordTemplate: Record<string, unknown> } };
     };
-    expect(sent.notification.sendEmail.resetPasswordTemplate).toEqual({ senderDisplayName: 'Nanny Now' });
+    expect(sent.notification.sendEmail.resetPasswordTemplate).toEqual({ senderDisplayName: "Mom's Hub" });
   });
 
   it("throws with the API's message on a non-2xx", async () => {

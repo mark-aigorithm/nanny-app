@@ -1079,7 +1079,7 @@ export const RejectPostSchema = z.object({
 });
 export type RejectPostInput = z.infer<typeof RejectPostSchema>;
 
-// ── Official posts (events, Q&A and listings published as NannyNow) ──
+// ── Official posts (events, Q&A and listings published as Mom's Hub) ──
 
 const officialTags = z.array(CommunityTagSchema).max(5, 'At most 5 tags allowed').default([]);
 const officialPhotos = z.array(z.string().url()).max(4).default([]);

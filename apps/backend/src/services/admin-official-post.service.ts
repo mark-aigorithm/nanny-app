@@ -17,7 +17,7 @@ import {
   type CommunityPostRow,
 } from '@backend/services/admin-community.service';
 
-// Official posts: events, Q&A and listings published as NannyNow. They skip
+// Official posts: events, Q&A and listings published as Mom's Hub. They skip
 // review and can be edited or deleted only here. Moderating members' posts
 // lives in admin-community.service.
 

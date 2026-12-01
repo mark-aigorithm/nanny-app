@@ -191,7 +191,7 @@ export const styles = StyleSheet.create({
     gap: spacing.xl,
   },
 
-  // "New to NannyNow? Create an account" — pinned to the foot.
+  // "New to Mom's Hub? Create an account" — pinned to the foot.
   signUpRow: {
     marginTop: 'auto',
     paddingTop: spacing['3xl'],

@@ -113,7 +113,7 @@ describe('validation', () => {
 
     fireEvent.press(screen.getByText('Continue'));
 
-    expect(screen.getByText('You must be at least 18 to use NannyNow.')).toBeTruthy();
+    expect(screen.getByText("You must be at least 18 to use Mom's Hub.")).toBeTruthy();
     expect(mockPost).not.toHaveBeenCalled();
   });
 });

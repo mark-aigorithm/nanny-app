@@ -25,7 +25,7 @@ function entryVisual(type: RewardLedgerEntry['type']): EntryVisual {
     case 'REFERRAL':
       return { icon: 'people', bg: colors.primaryMuted, fg: colors.primaryDark, label: 'Referral bonus' };
     case 'ADMIN_GRANT':
-      return { icon: 'gift', bg: colors.primaryMuted, fg: colors.primaryDark, label: 'Gift from NannyNow' };
+      return { icon: 'gift', bg: colors.primaryMuted, fg: colors.primaryDark, label: "Gift from Mom's Hub" };
     case 'ADMIN_REVOKE':
       return { icon: 'remove-circle', bg: colors.errorLight, fg: colors.error, label: 'Adjustment' };
     default:

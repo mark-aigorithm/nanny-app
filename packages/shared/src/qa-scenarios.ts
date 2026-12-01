@@ -549,7 +549,7 @@ const TIER_B: QaScenario[] = [
     title: 'Mother registration — the phone code comes first',
     preconditions: ['A phone that can receive SMS and is not already registered'],
     steps: [
-      'On the sign-in screen (Welcome to NannyNow) tap "Sign up" and choose Mother',
+      `On the sign-in screen (Welcome to Mom's Hub) tap "Sign up" and choose Mother`,
       'Enter a number that already has an account and tap "Send code"',
       'Enter her own number, request the code, try a wrong code first, then the right one',
       'Use "Change number" once, then come back to her number',
@@ -768,7 +768,7 @@ const TIER_B: QaScenario[] = [
     surface: 'Cross-surface',
     priority: 'P0',
     title: 'Sign up with Google (and Apple on iOS) — a shorter wizard with the email already proven',
-    preconditions: ['A Google account with no NannyNow account', 'On iOS, an Apple ID with no NannyNow account'],
+    preconditions: ["A Google account with no Mom's Hub account", "On iOS, an Apple ID with no Mom's Hub account"],
     steps: [
       'On sign-in tap "Sign up", choose Mother and tap "Continue with Google"',
       'Verify a phone number on "Your number", fill "About you", set the location and finish',
@@ -1466,7 +1466,7 @@ const TIER_C: QaScenario[] = [
     priority: 'P1',
     negative: true,
     title: 'A Google sign-up with a number that is already registered is linked, not duplicated',
-    preconditions: ['A registered mother', 'A Google account with no NannyNow account'],
+    preconditions: ['A registered mother', "A Google account with no Mom's Hub account"],
     steps: [
       'On sign-up tap "Continue with Google" with the new Google account',
       'On "Your number" enter the registered mother\'s number',

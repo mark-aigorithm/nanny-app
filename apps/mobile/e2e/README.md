@@ -656,7 +656,7 @@ using the phone she linked, set a password on that same account, and sign back
 in through the email door with it.
 **C12** is collision B: a new Google identity types the seeded mother's number
 on "Your number", and — before any SMS — is sent to the sign-in screen (Welcome
-to NannyNow) with the number prefilled and a banner, signs in by SMS, and only
+to Mom's Hub) with the number prefilled and a banner, signs in by SMS, and only
 then has Google linked onto her account.
 **C13** is C11's nanny side (six steps): the same picker, phone link and
 locked/verified email, then the fork A10 proved for the phone wizard — home

@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 /** Keep in sync with src/constants/app.ts — Expo config cannot import from src/. */
-const APP_NAME = 'NannyNow';
+const APP_NAME = "Mom's Hub";
 
 // Google Maps key for react-native-maps (Android + iOS). Injected from the
 // environment only — never hardcode it in the repo. Set GOOGLE_MAPS_API_KEY

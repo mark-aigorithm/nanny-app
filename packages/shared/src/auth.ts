@@ -142,7 +142,7 @@ export const MIN_REGISTRATION_AGE = 18;
 /** Past this, a birth date is a typo (a wrong century), not a person. */
 export const MAX_REGISTRATION_AGE = 100;
 
-const UNDERAGE_MESSAGE = `You must be at least ${MIN_REGISTRATION_AGE} to use NannyNow.`;
+const UNDERAGE_MESSAGE = `You must be at least ${MIN_REGISTRATION_AGE} to use Mom's Hub.`;
 const INVALID_DOB_MESSAGE = 'Please enter a valid date of birth.';
 
 /**

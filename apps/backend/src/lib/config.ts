@@ -64,7 +64,7 @@ const ConfigSchema = z.object({
   GMAIL_USER: z.string().optional(),
   /** A Gmail App Password (not the account password). 16 chars, spaces optional. */
   GMAIL_APP_PASSWORD: z.string().optional(),
-  /** Envelope From, e.g. "NannyApp <no-reply@nannyapp.com>". Defaults to GMAIL_USER when using the Gmail shortcut. */
+  /** Envelope From, e.g. "Mom's Hub <no-reply@example.com>". Defaults to GMAIL_USER when using the Gmail shortcut. */
   EMAIL_FROM: z.string().optional(),
 
   // The manual release-test checklist behind the console's public /qa page.
@@ -200,7 +200,7 @@ function buildEmailConfig():
       secure: true,
       user: gmailUser,
       pass: gmailPass,
-      from: from || `NannyApp <${gmailUser}>`,
+      from: from || `Mom's Hub <${gmailUser}>`,
     };
   }
 

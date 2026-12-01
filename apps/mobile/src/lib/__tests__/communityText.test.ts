@@ -40,6 +40,6 @@ describe('postShareMessage', () => {
       body: 'Where do I buy a pram?',
     } as Parameters<typeof postShareMessage>[0]);
     expect(message).toContain('Where do I buy a pram?');
-    expect(message).toContain('NannyNow community');
+    expect(message).toContain("Mom's Hub community");
   });
 });

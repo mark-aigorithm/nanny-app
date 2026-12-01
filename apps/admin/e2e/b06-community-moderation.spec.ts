@@ -301,7 +301,7 @@ test('an official event is published from the console and lands in the event fee
   page,
 }) => {
   const mother = await seedMother();
-  const title = `NannyNow picnic ${Date.now()}`;
+  const title = `Mom's Hub picnic ${Date.now()}`;
 
   await gotoConsole(page, '/community');
   await page.getByRole('button', { name: 'New post' }).click();

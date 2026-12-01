@@ -1,4 +1,4 @@
-# NannyNow Admin — CLAUDE.md
+# Mom's Hub Admin — CLAUDE.md
 
 Mechanical rules for the admin web app (`apps/admin`). The *aesthetic* layer lives in the
 `nanny-app-admin-design` skill — read both. Root conventions live in the repo `.claude/CLAUDE.md`.

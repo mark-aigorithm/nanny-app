@@ -51,7 +51,7 @@ export function TemplatePreview({
                 <span className="notif-push-app" aria-hidden>
                   N
                 </span>
-                <span>NannyNow</span>
+                <span>Mom's Hub</span>
                 <span className="notif-push-time">now</span>
               </div>
               <p className={`notif-push-title${sample(title)}`} dir="auto">

@@ -55,7 +55,7 @@ export function LoginPage() {
       <div className="login-card">
         <Card>
         <h1 className="admin-logo">
-          NannyNow <span>Admin</span>
+          Mom's Hub <span>Admin</span>
         </h1>
         <p className="login-subtitle">Sign in with your admin account</p>
         <form onSubmit={(event) => void handleSubmit(event)} className="login-form">

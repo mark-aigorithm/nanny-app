@@ -100,7 +100,7 @@ const withExtensionTarget = (config) =>
     project.addBuildPhase([], 'PBXFrameworksBuildPhase', 'Frameworks', target.uuid);
 
     // addTarget appends the embed phase after the app's script phases, which
-    // Xcode 15+ can reject as "Cycle inside NannyNow". Embed right after
+    // Xcode 15+ can reject as "Cycle inside <app target>". Embed right after
     // Resources instead.
     const appPhases = project.getFirstTarget().firstTarget.buildPhases;
     const copyPhases = project.hash.project.objects.PBXCopyFilesBuildPhase || {};

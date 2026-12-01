@@ -245,7 +245,7 @@ it('drops the pending connection on "Not now"', () => {
 describe('the front door', () => {
   it('welcomes back under the app name', () => {
     renderScreen();
-    expect(screen.getByText('NannyNow')).toBeTruthy();
+    expect(screen.getByText("Mom's Hub")).toBeTruthy();
     expect(screen.getByText('Welcome back')).toBeTruthy();
   });
 

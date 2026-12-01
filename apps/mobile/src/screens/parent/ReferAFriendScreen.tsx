@@ -126,7 +126,7 @@ export default function ReferAFriendScreen() {
               </View>
               <Text style={styles.heroTitle}>Give an hour, get two</Text>
               <Text style={styles.heroBody}>
-                Invite a friend to NannyNow. They start with {data.refereePoints} Care Points,
+                Invite a friend to Mom's Hub. They start with {data.refereePoints} Care Points,
                 and you earn {data.referrerPoints} when they finish their first booking.
               </Text>
             </Card>

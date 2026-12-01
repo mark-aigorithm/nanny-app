@@ -74,7 +74,7 @@
       case 'WEAK_PASSWORD':
         return "That password doesn't meet the requirements above.";
       case 'USER_DISABLED':
-        return 'This account has been disabled. Please contact Nanny Now support.';
+        return "This account has been disabled. Please contact Mom's Hub support.";
       case 'TOO_MANY_ATTEMPTS_TRY_LATER':
         return 'Too many attempts. Wait a few minutes and try again.';
       case 'NETWORK':

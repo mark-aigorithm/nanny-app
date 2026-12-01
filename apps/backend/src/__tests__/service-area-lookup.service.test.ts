@@ -79,7 +79,7 @@ describe('lookupServiceArea', () => {
     const [url, init] = fetchSpy.mock.calls[0] as [string, RequestInit];
     expect(url).toContain('countrycodes=eg');
     expect(url).toContain('polygon_geojson=1');
-    expect((init.headers as Record<string, string>)['User-Agent']).toMatch(/NannyNow/);
+    expect((init.headers as Record<string, string>)['User-Agent']).toMatch(/MomsHub/);
   });
 
   it('is a 502 telling the admin to draw by hand when Nominatim fails', async () => {

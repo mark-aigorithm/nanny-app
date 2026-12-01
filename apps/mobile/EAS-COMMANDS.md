@@ -1,7 +1,7 @@
-# Expo & EAS Commands — NannyNow Mobile
+# Expo & EAS Commands — Mom's Hub Mobile
 
 A practical reference for the Expo / EAS commands used to develop, build, and ship the
-NannyNow app. Tailored to **this** project's config (`app.config.ts`, `eas.json`), not generic.
+Mom's Hub app. Tailored to **this** project's config (`app.config.ts`, `eas.json`), not generic.
 
 **Run everything from `apps/mobile/`.** Prefix with `npx` (e.g. `npx eas ...`, `npx expo ...`)
 so you use the version pinned in the repo rather than a global install.
@@ -10,7 +10,7 @@ so you use the version pinned in the repo rather than a global install.
 
 | Thing | Value |
 |---|---|
-| App name / slug | `NannyNow` / `nanny-app` |
+| App name / slug | `Mom's Hub` / `nanny-app` |
 | EAS project id | `cd5987c1-9302-4742-b278-97926265980c` |
 | iOS bundle id | `com.nannyapp.mobile` |
 | Android package | `com.nannyapp.mobile` |

@@ -375,7 +375,7 @@ export async function approveMother(id: number): Promise<AdminMother> {
   });
 
   const title = 'Your ID is verified';
-  const body = 'Thanks — your identity has been verified. You can keep booking with NannyNow.';
+  const body = "Thanks — your identity has been verified. You can keep booking with Mom's Hub.";
   await createInAppNotification({ userId: id, type: 'NANNY_APPROVED', title, body });
   await dispatchPush(id, { title, body, data: { type: 'id_approved', title } });
 

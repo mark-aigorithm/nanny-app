@@ -686,11 +686,11 @@ describe('applyReferralCode guards', () => {
     expect(mockNotify).toHaveBeenCalledWith({
       userId: REFEREE_ID,
       type: 'REFERRAL_JOINED',
-      title: 'Welcome to NannyNow',
+      title: "Welcome to Mom's Hub",
       body: '100 Care Points are waiting in your wallet, thanks to Sarah.',
     });
     expect(mockPush).toHaveBeenCalledWith(REFEREE_ID, expect.objectContaining({
-      data: { type: 'referral_joined', title: 'Welcome to NannyNow' },
+      data: { type: 'referral_joined', title: "Welcome to Mom's Hub" },
     }));
   });
 

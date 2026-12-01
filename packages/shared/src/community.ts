@@ -136,7 +136,7 @@ export const CommunityPostResponseSchema = z.object({
   moderationStatus: PostModerationStatusSchema,
   /** Set only when `moderationStatus` is `rejected`. */
   rejectionReason: z.string().nullable(),
-  /** Platform-authored listing — shown as "NannyNow" with an Official badge. */
+  /** Platform-authored listing — shown as "Mom's Hub" with an Official badge. */
   isOfficial: z.boolean(),
   /** Official listings only — buyers call/WhatsApp this instead of messaging. */
   contactPhone: z.string().nullable(),

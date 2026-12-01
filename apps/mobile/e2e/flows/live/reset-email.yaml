@@ -10,7 +10,7 @@ appId: com.nannyapp.mobile
 ---
 - runFlow: ../_launch.yaml
 
-- assertVisible: 'Welcome to NannyNow'
+- assertVisible: "Welcome to Mom's Hub"
 # Reset now sits on the front door itself.
 - tapOn: 'Forgot password\?'
 - extendedWaitUntil:
