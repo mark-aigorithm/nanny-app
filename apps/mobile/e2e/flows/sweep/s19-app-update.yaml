@@ -56,6 +56,14 @@ onFlowComplete:
     file: ../_sign-in.yaml
     env:
       EMAIL: ${MOTHER_EMAIL}
+# FINDING (sweep 2026-12-01): after "Later" and a sign-in, the optional sheet
+# came back over Home, though "Later" should hold until the app is reopened
+# (1ba321dc). Dismissed again here so the flow reaches the blocker.
+- runFlow:
+    when:
+      visible: 'A new version is available'
+    commands:
+      - tapOn: 'Later'
 # Dismissed for this version, so only the survey prompt comes up.
 - extendedWaitUntil:
     visible: 'Answer'

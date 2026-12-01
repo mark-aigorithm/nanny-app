@@ -131,6 +131,20 @@ appId: com.nannyapp.mobile
 - tapOn: 'Done'
 
 # ── The skipped one, answered from the list; then the list is empty ────────
+# A sent survey leads home (16d95737), so the list is reopened from Account.
+- extendedWaitUntil:
+    visible: 'Book care'
+    timeout: 30000
+- tapOn: 'Account'
+- extendedWaitUntil:
+    visible: 'Mona Mother'
+    timeout: 30000
+- scrollUntilVisible:
+    element: '.*to answer'
+    direction: DOWN
+    centerElement: true
+    timeout: 15000
+- tapOn: '.*to answer'
 - extendedWaitUntil:
     visible: 'One quick question.*'
     timeout: 30000
@@ -148,15 +162,14 @@ appId: com.nannyapp.mobile
     visible: 'Thank you!'
     timeout: 30000
 - tapOn: 'Done'
-- extendedWaitUntil:
-    visible: "You're all caught up."
-    timeout: 30000
-- waitForAnimationToEnd:
-    timeout: 3000
-- takeScreenshot: s18-11-list-empty
-- back
+# Home again (16d95737), so the emptied list is no longer a stop on the way;
+# its "You're all caught up." state has no shot now.
 
 # Nothing left to answer, so the card is gone.
+- extendedWaitUntil:
+    visible: 'Book care'
+    timeout: 30000
+- tapOn: 'Account'
 - extendedWaitUntil:
     visible: 'Mona Mother'
     timeout: 30000
