@@ -50,9 +50,10 @@ const config: ExpoConfig = {
   orientation: 'portrait',
   icon: './assets/icon.png',
   splash: {
-    image: './assets/icon.png',
+    image: './assets/splash-logo.png',
     resizeMode: 'contain',
-    backgroundColor: '#fcf9f7',
+    // colors.background (the blush page), so the splash hands over seamlessly.
+    backgroundColor: '#fdf2f6',
   },
   ios: {
     supportsTablet: false,
@@ -91,7 +92,7 @@ const config: ExpoConfig = {
   android: {
     adaptiveIcon: {
       foregroundImage: './assets/adaptive-icon.png',
-      backgroundColor: '#4F46E5',
+      backgroundColor: '#ffffff',
     },
     package: 'com.nannyapp.mobile',
     googleServicesFile: "./google-services.json",
@@ -114,7 +115,21 @@ const config: ExpoConfig = {
     // set, the plugin reads REVERSED_CLIENT_ID from the plist itself.
     '@react-native-google-signin/google-signin',
     'expo-apple-authentication',
-    "@react-native-community/datetimepicker",
+    // Android draws the date/time dialogs from the native theme, not from JS,
+    // so they carry the brand here (colors.primaryDark): header, selected day,
+    // CANCEL/OK. Takes effect in the next native build.
+    [
+      '@react-native-community/datetimepicker',
+      {
+        android: {
+          datePicker: { colorAccent: { light: '#cf2657' } },
+          timePicker: {
+            headerBackground: { light: '#cf2657' },
+            numbersSelectorColor: { light: '#cf2657' },
+          },
+        },
+      },
+    ],
     [
       'expo-image-picker',
       {

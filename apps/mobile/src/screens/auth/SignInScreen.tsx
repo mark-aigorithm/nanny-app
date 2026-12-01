@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { View, Pressable, ScrollView } from 'react-native';
+import { View, Pressable, ScrollView, Image } from 'react-native';
 import { Text, TextInput } from '@mobile/components/ui/text';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
@@ -18,6 +18,7 @@ import { usePendingLinkStore } from '@mobile/store/pendingLinkStore';
 import { useGuestStore } from '@mobile/store/guestStore';
 import type { PhoneConfirmation } from '@mobile/lib/firebase';
 import { styles } from './styles/sign-in-screen.styles';
+import brandLogo from '../../../assets/logo-horizontal.png';
 
 /**
  * The signed-out landing and front door. The phone door is the one full-size
@@ -183,7 +184,13 @@ export default function SignInScreen() {
                   <Ionicons name="chevron-back" size={24} color={colors.textPrimary} />
                 </Pressable>
               )}
-              <Text style={styles.brandName}>{APP_NAME}</Text>
+              <Image
+                source={brandLogo}
+                style={styles.brandLogo}
+                resizeMode="contain"
+                accessibilityRole="image"
+                accessibilityLabel={APP_NAME}
+              />
             </View>
             {/* A pending connection means she has an account to finish signing
                 in to — browsing as a guest would quietly drop it. */}
