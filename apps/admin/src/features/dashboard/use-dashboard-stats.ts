@@ -46,6 +46,7 @@ const BOOKING_STATUS_ORDER: { key: AdminBooking['status']; label: string }[] = [
   { key: 'APPROVED', label: 'Approved' },
   { key: 'CONFIRMED', label: 'Confirmed' },
   { key: 'IN_PROGRESS', label: 'In progress' },
+  { key: 'MISSED', label: 'Missed' },
   { key: 'COMPLETED', label: 'Completed' },
   { key: 'CANCELLED', label: 'Cancelled' },
   { key: 'REFUNDED', label: 'Refunded' },

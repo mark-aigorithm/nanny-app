@@ -34,7 +34,7 @@ const TABS: { key: BookingTabKey; label: string }[] = [
 
 const STATUS_BY_TAB: Record<BookingTabKey, string> = {
   upcoming: 'PENDING,APPROVED,PENDING_CONFIRMATION,CONFIRMED,IN_PROGRESS',
-  past: 'COMPLETED',
+  past: 'COMPLETED,MISSED',
   cancelled: 'CANCELLED,REFUNDED',
 };
 

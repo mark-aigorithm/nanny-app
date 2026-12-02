@@ -2,6 +2,7 @@ import { Router, type Request, type Response } from 'express';
 
 import { config } from '@backend/lib/config';
 import { ok } from '@backend/lib/api-response';
+import { settleLapsedBookingsFirst } from '@backend/middleware/settle-lapsed-bookings.middleware';
 import { addressRouter } from './address.routes';
 import { adminRouter } from './admin.routes';
 import { appVersionRouter } from './app-version.routes';
@@ -44,7 +45,7 @@ apiRouter.use('/addresses', addressRouter);
 apiRouter.use('/app-version', appVersionRouter);
 apiRouter.use('/children', childRouter);
 apiRouter.use('/nanny', nannyRouter);
-apiRouter.use('/bookings', bookingRouter);
+apiRouter.use('/bookings', settleLapsedBookingsFirst, bookingRouter);
 apiRouter.use('/campaigns', campaignRouter);
 apiRouter.use('/community', communityRouter);
 apiRouter.use('/conversations', conversationRouter);

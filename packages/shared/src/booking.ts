@@ -11,6 +11,7 @@ import { PublicSkillSchema, SkillFeeTypeSchema } from './skill';
 
 export const BookingStatusSchema = z.enum([
   'PENDING', 'APPROVED', 'PENDING_CONFIRMATION', 'CONFIRMED', 'IN_PROGRESS', 'COMPLETED', 'CANCELLED', 'REFUNDED',
+  'MISSED',
 ]);
 export const BookingStatus = BookingStatusSchema.enum;
 export type BookingStatus = z.infer<typeof BookingStatusSchema>;
@@ -23,6 +24,11 @@ export type BookingStatus = z.infer<typeof BookingStatusSchema>;
  * only so legacy rows created by the old "pay-then-confirm" flow can still be
  * confirmed or cancelled; the new flow never produces it. REFUNDED is a
  * terminal state owned by the payments domain and is not reachable here.
+ *
+ * MISSED is a paid (CONFIRMED) booking whose end time passed with no check-in.
+ * The backend's lapse sweep sets it, never a person, so CONFIRMED does not list
+ * it. An admin then settles it: COMPLETED if the visit did happen and the nanny
+ * just never checked in, or CANCELLED, which opens the usual refund flow.
  *
  * It lives in `shared` rather than in the backend service because the admin
  * console has to offer exactly the transitions the server will accept — a
@@ -37,6 +43,7 @@ const VALID_BOOKING_TRANSITIONS: Record<BookingStatus, readonly BookingStatus[]>
   COMPLETED:            [],
   CANCELLED:            [],
   REFUNDED:             [],
+  MISSED:               ['COMPLETED', 'CANCELLED'],
 };
 
 /**

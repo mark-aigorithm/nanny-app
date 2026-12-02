@@ -15,6 +15,7 @@ function statusColors(status: BookingStatus) {
     case 'CONFIRMED':
       return { backgroundColor: colors.successLight, color: colors.successDark };
     case 'CANCELLED':
+    case 'MISSED':
       return { backgroundColor: colors.errorLight, color: colors.error };
     case 'COMPLETED':
       return { backgroundColor: colors.taupe, color: colors.textSecondary };

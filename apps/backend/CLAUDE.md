@@ -231,6 +231,19 @@ forward). `lastAppOpenAt` moves only through `POST /me/app-open` (60 s server th
 app), so until the new app build spreads it holds the backfill. Old builds list announcements as plain
 rows with no tap action. See `docs/superpowers/specs/2026-10-20-admin-notification-center-design.md`.
 
+**Lapsed bookings are closed lazily, on read: apply `add_booking_status_missed` before the backend deploys**
+Nothing else moves a booking whose time has passed: one only leaves CONFIRMED when the nanny
+checks in, so a visit she never turned up for stayed "upcoming" on the mother's Home screen.
+`settleLapsedBookings` (`services/booking-lapse.service.ts`) runs before every `/bookings` and
+`/admin/bookings` route (`settleLapsedBookingsFirst` middleware), at most once per 30 s per
+instance, because Vercel has no background worker. It moves CONFIRMED past its end time →
+`MISSED` (no money moves; an admin settles it as COMPLETED, or CANCELLED and then refunds), and
+cancels PENDING/APPROVED past their end time with an "Expired: …" reason, handing back Care
+Points and package hours (an APPROVED one mid-checkout waits for the next pass). No pushes are sent
+for either. Other routes that list bookings (dashboards, account deletion) don't trigger it.
+Run `pnpm db:migrate` against production before merging — without the `MISSED` enum value every
+sweep's first write fails (logged, not thrown, so lapsed bookings just stay as they were).
+
 **The password-reset email is Firebase's; its link lands on our page**
 The app's "Forgot password" calls Firebase's `sendPasswordResetEmail`, so Firebase's mailer sends
 it — not our SMTP, and nothing lands in `email_logs`. Firebase takes no template per request, and

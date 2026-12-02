@@ -10,6 +10,8 @@ const STATUS_LABELS: Record<BookingResponse['status'], string> = {
   COMPLETED: 'Completed',
   CANCELLED: 'Cancelled',
   REFUNDED: 'Refunded',
+  // Paid, but no one checked in before the end time; an admin settles it.
+  MISSED: 'Missed',
 };
 
 /** Human-readable label for a booking status enum value. */

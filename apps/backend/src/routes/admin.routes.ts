@@ -93,6 +93,7 @@ import {
 } from '@backend/middleware/admin.middleware';
 import { requireFreshAuth } from '@backend/middleware/auth.middleware';
 import { validateBody, validateQuery } from '@backend/middleware/validate.middleware';
+import { settleLapsedBookingsFirst } from '@backend/middleware/settle-lapsed-bookings.middleware';
 import {
   approveBooking,
   getAdminBooking,
@@ -281,6 +282,7 @@ export const adminRouter = Router();
 // last check is deny-by-default, so a route added without a declared privilege
 // is unreachable rather than open.
 adminRouter.use(requireFreshAuth, requireAdmin, requireSectionAccess);
+adminRouter.use('/bookings', settleLapsedBookingsFirst);
 
 // ── Current admin (role drives UI visibility) ─────────────────
 
