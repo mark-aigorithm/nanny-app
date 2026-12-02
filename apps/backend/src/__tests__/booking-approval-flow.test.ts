@@ -231,6 +231,13 @@ describe('VALID_TRANSITIONS', () => {
     expect(canTransitionBookingStatus(BookingStatus.REFUNDED, BookingStatus.CONFIRMED)).toBe(false);
   });
 
+  it('lets an admin settle a MISSED booking as completed or cancelled, and no one set it by hand', () => {
+    expect(canTransitionBookingStatus(BookingStatus.MISSED, BookingStatus.COMPLETED)).toBe(true);
+    expect(canTransitionBookingStatus(BookingStatus.MISSED, BookingStatus.CANCELLED)).toBe(true);
+    expect(canTransitionBookingStatus(BookingStatus.MISSED, BookingStatus.IN_PROGRESS)).toBe(false);
+    expect(canTransitionBookingStatus(BookingStatus.CONFIRMED, BookingStatus.MISSED)).toBe(false);
+  });
+
   it('rejects skipping approval (PENDING → CONFIRMED)', () => {
     expect(canTransitionBookingStatus(BookingStatus.PENDING, BookingStatus.CONFIRMED)).toBe(false);
     expect(() => validateStatusTransition(BookingStatus.PENDING, BookingStatus.CONFIRMED)).toThrow(AppError);

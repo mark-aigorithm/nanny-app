@@ -7,10 +7,15 @@ export function bookingStatusLabel(status: string): string {
   return status.replaceAll('_', ' ').toLowerCase();
 }
 
-/** Badge tone for a booking status: settled green, dead red, the rest neutral. */
-export function bookingStatusTone(status: string): Exclude<Tone, 'warning'> {
+/**
+ * Badge tone for a booking status: settled green, dead red, the rest neutral.
+ * A missed visit is amber: paid, never happened, and waiting on an admin to
+ * complete it or cancel and refund it.
+ */
+export function bookingStatusTone(status: string): Tone {
   if (status === 'CONFIRMED' || status === 'COMPLETED' || status === 'APPROVED') return 'success';
   if (status === 'CANCELLED' || status === 'REFUNDED') return 'danger';
+  if (status === 'MISSED') return 'warning';
   return 'neutral';
 }
 

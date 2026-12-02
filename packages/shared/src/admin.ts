@@ -313,6 +313,7 @@ export const AdminBookingStatusFilterSchema = z.enum([
   'COMPLETED',
   'CANCELLED',
   'REFUNDED',
+  'MISSED',
 ]);
 export type AdminBookingStatusFilter = z.infer<typeof AdminBookingStatusFilterSchema>;
 
@@ -485,7 +486,7 @@ export type RejectAdminBookingInput = z.infer<typeof RejectAdminBookingSchema>;
  * REFUNDED is not an admin-settable target (payments own that state).
  */
 export const SetBookingStatusSchema = z.object({
-  status: BookingStatusSchema.exclude(['REFUNDED']),
+  status: BookingStatusSchema.exclude(['REFUNDED', 'MISSED']),
 });
 export type SetBookingStatusInput = z.infer<typeof SetBookingStatusSchema>;
 

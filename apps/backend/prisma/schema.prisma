@@ -50,6 +50,9 @@ enum BookingStatus {
   COMPLETED
   CANCELLED
   REFUNDED
+  /// Paid, but the end time passed with no check-in. Set by the lapse sweep
+  /// (booking-lapse.service.ts); an admin settles it as COMPLETED or CANCELLED.
+  MISSED
 
   @@map("booking_status")
 }

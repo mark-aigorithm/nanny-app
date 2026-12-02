@@ -91,10 +91,10 @@ describe('NannyRequestsScreen', () => {
 
     fireEvent.press(getByText('Past'));
     expect(await findByText('No past bookings')).toBeTruthy();
-    expect(fetchesOf('/bookings', 'COMPLETED')).toBe(1);
+    expect(fetchesOf('/bookings', 'COMPLETED,MISSED')).toBe(1);
 
     await pull(UNSAFE_getByType(RefreshControl));
 
-    expect(fetchesOf('/bookings', 'COMPLETED')).toBe(2);
+    expect(fetchesOf('/bookings', 'COMPLETED,MISSED')).toBe(2);
   });
 });

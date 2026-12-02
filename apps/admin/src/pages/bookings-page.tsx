@@ -63,13 +63,17 @@ const STATUS_FILTERS: { value: AdminBookingStatusFilter; label: string }[] = [
   { value: 'APPROVED', label: 'Approved' },
   { value: 'CONFIRMED', label: 'Confirmed' },
   { value: 'IN_PROGRESS', label: 'In progress' },
+  { value: 'MISSED', label: 'Missed' },
   { value: 'COMPLETED', label: 'Completed' },
   { value: 'CANCELLED', label: 'Cancelled' },
 ];
 
 // Statuses an admin may override to. Mirrors SetBookingStatusSchema on the
-// server (REFUNDED is owned by payments, never an admin-settable target).
-const OVERRIDE_STATUSES = BookingStatusSchema.options.filter((s) => s !== 'REFUNDED');
+// server (REFUNDED is owned by payments and MISSED by the lapse sweep — never
+// admin-settable targets).
+const OVERRIDE_STATUSES = BookingStatusSchema.options.filter(
+  (s) => s !== 'REFUNDED' && s !== 'MISSED',
+);
 
 /**
  * Whether this booking can be approved.

@@ -184,6 +184,20 @@ export function BookingStatusCard({ booking, onRefresh, onPay, onCancel, isCance
       break;
     }
 
+    // Paid, but the end time passed with no check-in. An admin settles it —
+    // completed if the visit did happen, otherwise cancelled and refunded — so
+    // she is told it is being handled, not asked to do anything.
+    case 'MISSED':
+      tone = 'error';
+      status = 'Missed';
+      body = (
+        <Text style={styles.text}>
+          {nanny?.firstName ?? 'Your nanny'} didn't check in for this visit. Our team is looking
+          into it and will be in touch.
+        </Text>
+      );
+      break;
+
     case 'CANCELLED':
     case 'REFUNDED':
       tone = 'error';

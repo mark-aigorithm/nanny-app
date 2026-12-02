@@ -52,7 +52,7 @@ const FILTERS: { key: FilterKey; label: string }[] = [
 // request vanishes from every tab until the payment lands.
 const STATUS_BY_FILTER: Record<Exclude<FilterKey, 'requests'>, string> = {
   upcoming: 'APPROVED,PENDING_CONFIRMATION,CONFIRMED,IN_PROGRESS',
-  past: 'COMPLETED',
+  past: 'COMPLETED,MISSED',
   declined: 'CANCELLED',
 };
 
