@@ -51,7 +51,7 @@ describe('settleLapsedBookings', () => {
     });
   });
 
-  it('looks for unclaimed and unpaid bookings whose start time has passed, never legacy prepaid ones', async () => {
+  it('looks for unclaimed and unpaid bookings whose end time has passed, never legacy prepaid ones', async () => {
     await settleLapsedBookings(NOW);
 
     expect(mockPrisma.booking.findMany).toHaveBeenCalledWith(
@@ -59,7 +59,7 @@ describe('settleLapsedBookings', () => {
         where: {
           deletedAt: null,
           status: { in: [BookingStatus.PENDING, BookingStatus.APPROVED] },
-          startTime: { lt: NOW },
+          endTime: { lt: NOW },
         },
       }),
     );

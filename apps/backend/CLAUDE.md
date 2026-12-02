@@ -238,7 +238,7 @@ checks in, so a visit she never turned up for stayed "upcoming" on the mother's 
 `/admin/bookings` route (`settleLapsedBookingsFirst` middleware), at most once per 30 s per
 instance, because Vercel has no background worker. It moves CONFIRMED past its end time →
 `MISSED` (no money moves; an admin settles it as COMPLETED, or CANCELLED and then refunds), and
-cancels PENDING/APPROVED past their start time with an "Expired: …" reason, handing back Care
+cancels PENDING/APPROVED past their end time with an "Expired: …" reason, handing back Care
 Points and package hours (an APPROVED one mid-checkout waits for the next pass). No pushes are sent
 for either. Other routes that list bookings (dashboards, account deletion) don't trigger it.
 Run `pnpm db:migrate` against production before merging — without the `MISSED` enum value every

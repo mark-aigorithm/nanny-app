@@ -7,7 +7,7 @@
  *
  * - paid (CONFIRMED) and past its end → MISSED, money untouched, for an admin
  *   to settle as COMPLETED, or as CANCELLED, which opens the refund flow;
- * - unclaimed (PENDING) or unpaid (APPROVED) and past its start → CANCELLED,
+ * - unclaimed (PENDING) or unpaid (APPROVED) and past its end → CANCELLED,
  *   with a reason she can read.
  *
  * A booking still ahead, or one under way, is left alone.
@@ -83,7 +83,24 @@ describe('A49 — lapsed bookings', () => {
     expect((await statusOf(running.id)).status).toBe('IN_PROGRESS');
   });
 
-  it('expires an unclaimed request and an unpaid booking whose start has passed', async () => {
+  it('keeps an unpaid booking open while its slot is still running', async () => {
+    const mother = await makeMother();
+    const nanny = await makeNanny();
+    const started = new Date(Date.now() - 3_600_000);
+    const booking = await makeBooking({
+      motherId: mother.id,
+      nannyProfileId: nanny.nannyProfileId,
+      status: 'APPROVED',
+      data: { startTime: started, endTime: new Date(started.getTime() + 3 * 3_600_000) },
+    });
+
+    const res = await request(app).get(`/bookings/${booking.id}`).set(...authHeader(mother.token));
+
+    expect(res.status).toBe(200);
+    expect(res.body.data.status).toBe('APPROVED');
+  });
+
+  it('expires an unclaimed request and an unpaid booking whose end has passed', async () => {
     const mother = await makeMother();
     const nanny = await makeNanny();
     const unclaimed = await makeBooking({ motherId: mother.id, date: daysFromNow(-1) });

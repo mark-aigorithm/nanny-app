@@ -18,8 +18,9 @@ import { bookingPaymentInProgress } from '@backend/services/paymob.service';
  *   decides, from the console, whether it was really completed or should be
  *   cancelled and refunded.
  * - PENDING (no nanny took it) or APPROVED (a nanny took it, never paid) and
- *   past its start time → CANCELLED, with what it held in Care Points and
- *   package hours handed back. An APPROVED one mid-checkout is left for the
+ *   past its end time → CANCELLED, with what it held in Care Points and
+ *   package hours handed back. Not at its start: she can still pay while
+ *   there is time left in the slot. An APPROVED one mid-checkout is left for the
  *   next pass, so a card is never charged for a booking that was just expired.
  *
  * PENDING_CONFIRMATION is left alone: those legacy rows were paid up front.
@@ -32,8 +33,8 @@ import { bookingPaymentInProgress } from '@backend/services/paymob.service';
 
 const MIN_INTERVAL_MS = 30_000;
 
-export const EXPIRED_UNCLAIMED_REASON = 'Expired: no nanny was found before the start time.';
-export const EXPIRED_UNPAID_REASON = 'Expired: the booking was not paid before the start time.';
+export const EXPIRED_UNCLAIMED_REASON = 'Expired: no nanny was found before the booking ended.';
+export const EXPIRED_UNPAID_REASON = 'Expired: the booking was not paid before it ended.';
 
 let lastRunAt = 0;
 let running: Promise<void> | null = null;
@@ -70,7 +71,7 @@ async function sweep(now: Date): Promise<void> {
     where: {
       deletedAt: null,
       status: { in: [BookingStatus.PENDING, BookingStatus.APPROVED] },
-      startTime: { lt: now },
+      endTime: { lt: now },
     },
     include: bookingInclude,
   });
