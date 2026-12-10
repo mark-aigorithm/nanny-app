@@ -3,8 +3,8 @@ import { View, ScrollView, StatusBar } from 'react-native';
 import { Text } from '@mobile/components/ui/text';
 import { useRouter } from 'expo-router';
 
-import { APP_NAME, OTP_LENGTH } from '@mobile/constants';
-import { Button, KeyboardAvoidingView, OtpCodeInput, TextInputField } from '@mobile/components/ui';
+import { OTP_LENGTH } from '@mobile/constants';
+import { BrandLogo, Button, KeyboardAvoidingView, OtpCodeInput, TextInputField } from '@mobile/components/ui';
 import { useSignOut } from '@mobile/hooks/useAuth';
 import { useVerifiedEmailSubmit } from '@mobile/hooks/useVerifiedEmailSubmit';
 import { useBottomBarPadding } from '@mobile/hooks/useBottomInset';
@@ -66,7 +66,7 @@ export default function VerifyEmailScreen() {
         <StatusBar barStyle="dark-content" />
 
         <View style={styles.headerBar}>
-          <Text style={styles.brandText}>{APP_NAME}</Text>
+          <BrandLogo />
         </View>
 
         <ScrollView

@@ -1,17 +1,14 @@
 import React from 'react';
 import type { ReactNode } from 'react';
 import { View, Pressable, StyleSheet } from 'react-native';
-import { Text } from '@mobile/components/ui/text';
 import { useRouter } from 'expo-router';
 
 import NotificationBellButton from '@mobile/components/NotificationBellButton';
-import { APP_NAME } from '@mobile/constants';
-import { Avatar } from '@mobile/components/ui';
+import { Avatar, BrandLogo } from '@mobile/components/ui';
 import { useGuestGate } from '@mobile/hooks/useGuestGate';
 import { useUserProfileStore } from '@mobile/store/userProfileStore';
 import {
   colors,
-  fontFamily,
   spacing,
   screenPadding,
   STATUS_BAR_HEIGHT,
@@ -36,7 +33,7 @@ export default function ParentTabHeader({ bottomContent }: ParentTabHeaderProps)
   return (
     <View style={styles.header} pointerEvents="box-none">
       <View style={styles.headerRow}>
-        <Text style={styles.logoText}>{APP_NAME}</Text>
+        <BrandLogo />
         <View style={styles.headerRight}>
           <NotificationBellButton iconSize={20} iconColor={colors.textPrimary} />
           <Pressable
@@ -74,16 +71,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: screenPadding,
-    paddingTop: STATUS_BAR_HEIGHT + spacing.sm,
-    paddingBottom: spacing.lg,
-  },
-  logoText: {
-    fontFamily: fontFamily.bold,
-    fontSize: 24,
-    lineHeight: 32,
-    letterSpacing: -1.2,
-    color: colors.primaryDark,
-    flexShrink: 1,
+    // xs + the 40dp logo + md = the 56dp row HEADER_HEIGHT promises.
+    paddingTop: STATUS_BAR_HEIGHT + spacing.xs,
+    paddingBottom: spacing.md,
   },
   headerRight: {
     flexDirection: 'row',

@@ -11,7 +11,7 @@ import { useRouter } from 'expo-router';
 
 import { colors, spacing } from '@mobile/theme';
 import { OTP_LENGTH, RESEND_SECONDS } from '@mobile/constants';
-import { Button, KeyboardAvoidingView, OtpCodeInput, TextInputField } from '@mobile/components/ui';
+import { BrandLogo, Button, KeyboardAvoidingView, OtpCodeInput, TextInputField } from '@mobile/components/ui';
 import {
   useSendSignInCode,
   useConfirmPhoneAndResetPassword,
@@ -226,6 +226,7 @@ export default function ForgotPasswordScreen() {
           >
             <Ionicons name="arrow-back" size={22} color={colors.textPrimary} />
           </Pressable>
+          <BrandLogo />
         </View>
 
         <ScrollView

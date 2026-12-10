@@ -5,7 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 
 import { colors, spacing } from '@mobile/theme';
-import { Button, KeyboardAvoidingView, TextInputField } from '@mobile/components/ui';
+import { BrandLogo, Button, KeyboardAvoidingView, TextInputField } from '@mobile/components/ui';
 import { useSignInWithEmail } from '@mobile/hooks/useAuth';
 import { useBottomBarPadding } from '@mobile/hooks/useBottomInset';
 import { validateEmail, validateSignInPassword } from '@mobile/lib/validation';
@@ -74,6 +74,7 @@ export default function EmailSignInScreen() {
           <Pressable style={styles.backButton} onPress={() => router.back()} hitSlop={8}>
             <Ionicons name="arrow-back" size={22} color={colors.textPrimary} />
           </Pressable>
+          <BrandLogo />
         </View>
 
         <ScrollView

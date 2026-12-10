@@ -27,11 +27,6 @@ export const styles = StyleSheet.create({
     height: STATUS_BAR_HEIGHT + HEADER_CONTENT_HEIGHT,
     backgroundColor: colors.background,
   },
-  brandText: {
-    ...typeScale.headingMd,
-    color: colors.primaryDark,
-    letterSpacing: -0.5,
-  },
   scroll: {
     flex: 1,
   },

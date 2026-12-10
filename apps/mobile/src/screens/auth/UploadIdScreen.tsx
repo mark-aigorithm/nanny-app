@@ -5,8 +5,7 @@ import { useRouter } from 'expo-router';
 
 import { ApprovalStatus } from '@shared/auth';
 import type { IdDocumentType } from '@shared/nanny';
-import { APP_NAME } from '@mobile/constants';
-import { Button } from '@mobile/components/ui';
+import { BrandLogo, Button } from '@mobile/components/ui';
 import IdCaptureFields from '@mobile/components/IdCaptureFields';
 import { useIdSubmit } from '@mobile/hooks/useIdSubmit';
 import { useSignOut } from '@mobile/hooks/useAuth';
@@ -61,7 +60,7 @@ export default function UploadIdScreen() {
       <StatusBar barStyle="dark-content" />
 
       <View style={styles.headerBar}>
-        <Text style={styles.brandText}>{APP_NAME}</Text>
+        <BrandLogo />
       </View>
 
       <ScrollView

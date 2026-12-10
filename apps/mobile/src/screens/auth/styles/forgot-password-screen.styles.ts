@@ -25,6 +25,7 @@ export const styles = StyleSheet.create({
   headerBar: {
     flexDirection: 'row',
     alignItems: 'center',
+    gap: spacing.sm,
     paddingTop: STATUS_BAR_HEIGHT,
     paddingHorizontal: spacing.lg,
     height: STATUS_BAR_HEIGHT + HEADER_CONTENT_HEIGHT,
