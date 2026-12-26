@@ -3,13 +3,12 @@ import {
   View,
   ScrollView,
   Pressable,
-  ActivityIndicator,
   RefreshControl,
 } from 'react-native';
 import { Text } from '@mobile/components/ui/text';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import { ScreenContainer } from '@mobile/components/ui';
+import { BrandLoader, ScreenContainer } from '@mobile/components/ui';
 import { colors } from '@mobile/theme';
 import {
   formatAllergySummary,
@@ -324,7 +323,7 @@ export default function NannyRequestsScreen() {
         {/* Request cards */}
         {isLoading ? (
           <View style={styles.emptyState}>
-            <ActivityIndicator color={colors.primaryDark} />
+            <BrandLoader  />
           </View>
         ) : requests.length === 0 ? (
           <View style={styles.emptyState}>

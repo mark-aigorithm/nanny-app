@@ -1,11 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, ActivityIndicator, ScrollView, View } from 'react-native';
+import { AccessibilityInfo, ScrollView, View } from 'react-native';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import type { SurveyAnswerInput, SurveyQuestion } from '@nanny-app/shared';
 import { findSurveyAnswerProblem, hasAnswerValue } from '@nanny-app/shared';
 
 import SurveyQuestionInput from '@mobile/components/survey/SurveyQuestionInput';
 import {
+  BrandLoader,
   Button,
   IconCircle,
   KeyboardAvoidingView,
@@ -199,7 +200,7 @@ export default function SurveyScreen() {
       <ScreenContainer useSafeArea={false}>
         <StackHeader onBack={leave} />
         <View style={styles.message}>
-          <ActivityIndicator color={colors.primaryDark} accessibilityLabel="Loading survey" />
+          <BrandLoader accessibilityLabel="Loading survey" />
         </View>
       </ScreenContainer>
     );

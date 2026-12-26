@@ -4,12 +4,11 @@ import {
   ScrollView,
   Pressable,
   Image,
-  ActivityIndicator,
 } from 'react-native';
 import { Text } from '@mobile/components/ui/text';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import { KeyboardAvoidingView, ScreenContainer } from '@mobile/components/ui';
+import { BrandLoader, KeyboardAvoidingView, ScreenContainer } from '@mobile/components/ui';
 import { colors } from '@mobile/theme';
 import { formatTimeDisplay } from '@mobile/components/TimeSelectSheet';
 import NannyBottomNav from '@mobile/components/NannyBottomNav';
@@ -97,7 +96,7 @@ export default function NannyProfileEditScreen() {
   if (isLoading) {
     return (
       <ScreenContainer useSafeArea={false} style={styles.loadingCenter}>
-        <ActivityIndicator size="large" color={colors.primaryDark} />
+        <BrandLoader size="lg" />
       </ScreenContainer>
     );
   }

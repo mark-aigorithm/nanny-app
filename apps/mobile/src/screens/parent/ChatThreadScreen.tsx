@@ -5,10 +5,9 @@ import {
   Pressable,
   Image,
   StatusBar,
-  ActivityIndicator,
 } from 'react-native';
 import { Text } from '@mobile/components/ui/text';
-import { KeyboardAvoidingView } from '@mobile/components/ui';
+import { BrandLoader, KeyboardAvoidingView } from '@mobile/components/ui';
 import {
   ChatComposer,
   DateDivider,
@@ -84,7 +83,7 @@ export default function ChatThreadScreen() {
   if (conversationLoading || messagesLoading || !conversation) {
     return (
       <View style={[styles.container, styles.centered]}>
-        <ActivityIndicator color={colors.primaryDark} />
+        <BrandLoader  />
       </View>
     );
   }

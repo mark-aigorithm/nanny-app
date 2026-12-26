@@ -1,10 +1,10 @@
 import React from 'react';
-import { View, ScrollView, ActivityIndicator } from 'react-native';
+import { View, ScrollView } from 'react-native';
 import { Text } from '@mobile/components/ui/text';
 import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 
-import { Button, Card, IconCircle, ScreenContainer, StackHeader } from '@mobile/components/ui';
+import { BrandLoader, Button, Card, IconCircle, ScreenContainer, StackHeader } from '@mobile/components/ui';
 import { colors, spacing } from '@mobile/theme';
 import { useBottomBarPadding } from '@mobile/hooks/useBottomInset';
 import { usePackages, usePackageHours, useCancelPackageCheckout } from '@mobile/hooks/usePackages';
@@ -69,7 +69,7 @@ export default function PackageReviewScreen() {
       <ScreenContainer useSafeArea={false}>
         <StackHeader title="Review package" />
         <View style={styles.center}>
-          <ActivityIndicator color={colors.primaryDark} />
+          <BrandLoader  />
         </View>
       </ScreenContainer>
     );

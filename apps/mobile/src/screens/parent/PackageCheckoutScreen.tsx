@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { View, Pressable, StatusBar, ActivityIndicator, Platform } from 'react-native';
+import { View, Pressable, StatusBar, Platform } from 'react-native';
 import { Text } from '@mobile/components/ui/text';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter, useLocalSearchParams } from 'expo-router';
@@ -15,6 +15,7 @@ import { getApiErrorMessage } from '@mobile/lib/api';
 import { buildPaymobCheckoutUrl } from '@mobile/lib/paymobCheckout';
 import { isPaymobPaymentRedirect } from '@mobile/lib/paymobRedirect';
 import { styles } from './styles/package-checkout-screen.styles';
+import { BrandLoader } from '@mobile/components/ui';
 
 /**
  * Paymob's unified checkout page can render wider than the WebView viewport,
@@ -283,7 +284,7 @@ export default function PackageCheckoutScreen() {
           >
             {isStarting && (
               <View style={styles.webviewLoading}>
-                <ActivityIndicator color={colors.primaryDark} size="large" />
+                <BrandLoader size="lg" />
                 <Text style={styles.webviewLoadingText}>Preparing checkout…</Text>
               </View>
             )}
@@ -339,7 +340,7 @@ export default function PackageCheckoutScreen() {
                 startInLoadingState
                 renderLoading={() => (
                   <View style={styles.webviewLoading}>
-                    <ActivityIndicator color={colors.primaryDark} />
+                    <BrandLoader  />
                   </View>
                 )}
                 style={styles.webview}

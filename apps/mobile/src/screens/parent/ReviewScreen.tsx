@@ -4,7 +4,6 @@ import {
   ScrollView,
   Pressable,
   StatusBar,
-  ActivityIndicator,
 } from 'react-native';
 import { Text } from '@mobile/components/ui/text';
 import { Ionicons } from '@expo/vector-icons';
@@ -16,6 +15,7 @@ import { getApiErrorMessage } from '@mobile/lib/api';
 import ReviewForm from '@mobile/components/ReviewForm';
 import { styles } from './styles/review-screen.styles';
 import { noticeDialog } from '@mobile/store/confirmDialogStore';
+import { BrandLoader } from '@mobile/components/ui';
 
 export default function ReviewScreen() {
   const router = useRouter();
@@ -71,7 +71,7 @@ export default function ReviewScreen() {
   if (isLoading || !booking) {
     return (
       <View style={[styles.container, { alignItems: 'center', justifyContent: 'center' }]}>
-        <ActivityIndicator color={colors.primaryDark} />
+        <BrandLoader  />
       </View>
     );
   }

@@ -1,11 +1,11 @@
 import React from 'react';
-import { View, ScrollView, RefreshControl, ActivityIndicator, Pressable } from 'react-native';
+import { View, ScrollView, RefreshControl, Pressable } from 'react-native';
 import { Text } from '@mobile/components/ui/text';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import type { PackagePurchase } from '@nanny-app/shared';
 
-import { Card, IconCircle, ScreenContainer, StackHeader } from '@mobile/components/ui';
+import { BrandLoader, Card, IconCircle, ScreenContainer, StackHeader } from '@mobile/components/ui';
 import { colors, spacing } from '@mobile/theme';
 import { useBottomBarPadding } from '@mobile/hooks/useBottomInset';
 import { usePackageHours } from '@mobile/hooks/usePackages';
@@ -116,7 +116,7 @@ export default function PackageHoursScreen() {
 
         {hours.isLoading && (
           <View style={styles.center}>
-            <ActivityIndicator color={colors.primaryDark} />
+            <BrandLoader  />
           </View>
         )}
 

@@ -1,11 +1,11 @@
 import React, { useMemo } from 'react';
-import { View, ScrollView, Pressable, RefreshControl, ActivityIndicator } from 'react-native';
+import { View, ScrollView, Pressable, RefreshControl } from 'react-native';
 import { Text } from '@mobile/components/ui/text';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import type { RewardLedgerEntry } from '@nanny-app/shared';
 
-import { Card, IconCircle, ScreenContainer, StackHeader } from '@mobile/components/ui';
+import { BrandLoader, Card, IconCircle, ScreenContainer, StackHeader } from '@mobile/components/ui';
 import { colors, spacing } from '@mobile/theme';
 import { useBottomBarPadding } from '@mobile/hooks/useBottomInset';
 import { useRewardConfig, useRewardHistory, useRewardWallet } from '@mobile/hooks/useRewards';
@@ -106,7 +106,7 @@ export default function RewardsScreen() {
 
         {history.isLoading && (
           <View style={styles.center}>
-            <ActivityIndicator color={colors.primaryDark} />
+            <BrandLoader  />
           </View>
         )}
         {history.isError && (

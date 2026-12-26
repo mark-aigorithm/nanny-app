@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
-import { ActivityIndicator, ScrollView, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { Text } from '@mobile/components/ui/text';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 
-import { Button, Card, PressableScale, ScreenContainer, StackHeader } from '@mobile/components/ui';
+import { BrandLoader, Button, Card, PressableScale, ScreenContainer, StackHeader } from '@mobile/components/ui';
 import { useBottomBarPadding } from '@mobile/hooks/useBottomInset';
 import { usePendingSurveys } from '@mobile/hooks/useSurveys';
 import { navigateToSurvey } from '@mobile/lib/notificationNavigation';
@@ -32,7 +32,7 @@ export default function SurveysScreen() {
       >
         {isLoading ? (
           <View style={styles.center}>
-            <ActivityIndicator color={colors.primaryDark} accessibilityLabel="Loading surveys" />
+            <BrandLoader accessibilityLabel="Loading surveys" />
           </View>
         ) : isError || !data ? (
           <View style={styles.center}>

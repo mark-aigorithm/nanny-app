@@ -3,7 +3,6 @@ import {
   View,
   ScrollView,
   RefreshControl,
-  ActivityIndicator,
   Pressable,
   Image,
 } from 'react-native';
@@ -12,7 +11,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import type { CommunityPostResponse } from '@nanny-app/shared';
 
-import { Button, Card, ScreenContainer, StackHeader } from '@mobile/components/ui';
+import { BrandLoader, Button, Card, ScreenContainer, StackHeader } from '@mobile/components/ui';
 import { useBottomBarPadding } from '@mobile/hooks/useBottomInset';
 import { useMyPosts } from '@mobile/hooks/useCommunity';
 import { useRefreshByUser } from '@mobile/hooks/useRefreshByUser';
@@ -200,7 +199,7 @@ export default function MyPostsScreen() {
       >
         {isLoading && (
           <View style={styles.center}>
-            <ActivityIndicator color={colors.primaryDark} />
+            <BrandLoader  />
           </View>
         )}
 

@@ -1,12 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, ScrollView, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useIsFocused } from '@react-navigation/native';
 import { BOOKING_MESSAGE_MAX_LENGTH } from '@nanny-app/shared';
 
 import { ChatComposer, DateDivider, MessageBubble, formatMessageTime, groupMessagesByDay } from '@mobile/components/chat';
-import { KeyboardAvoidingView, ScreenContainer, StackHeader } from '@mobile/components/ui';
+import { BrandLoader, KeyboardAvoidingView, ScreenContainer, StackHeader } from '@mobile/components/ui';
 import { Text } from '@mobile/components/ui/text';
 import { useBooking } from '@mobile/hooks/useBookings';
 import {
@@ -99,7 +99,7 @@ export default function BookingChatScreen() {
       <KeyboardAvoidingView style={styles.body} keyboardVerticalOffset={0}>
         {isLoading ? (
           <View style={styles.loading}>
-            <ActivityIndicator color={colors.primaryDark} />
+            <BrandLoader  />
           </View>
         ) : (
           <ScrollView

@@ -23,7 +23,7 @@ import {
   type CareLogType,
 } from '@nanny-app/shared';
 
-import { Chip, KeyboardAvoidingView, ScreenContainer, StackHeader } from '@mobile/components/ui';
+import { BrandLoader, Chip, KeyboardAvoidingView, ScreenContainer, StackHeader } from '@mobile/components/ui';
 import ConfirmDialogHost from '@mobile/components/ConfirmDialogHost';
 import { BookingChatButton } from '@mobile/components/booking/BookingChatButton';
 import { colors, spacing } from '@mobile/theme';
@@ -343,7 +343,7 @@ export default function CareLogScreen() {
           </View>
 
           {loadingEntries ? (
-            <ActivityIndicator color={colors.primaryDark} />
+            <BrandLoader  />
           ) : sortedEntries.length === 0 ? (
             <Text style={styles.logEntrySubtitle}>
               No entries yet. Tap a category above to start logging.

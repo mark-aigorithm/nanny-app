@@ -4,7 +4,6 @@ import {
   ScrollView,
   Pressable,
   Image,
-  ActivityIndicator,
   StyleSheet,
 } from 'react-native';
 import { useRouter } from 'expo-router';
@@ -12,7 +11,7 @@ import { Text } from '@mobile/components/ui/text';
 import { Ionicons } from '@expo/vector-icons';
 import { formatChildNames, type CareLogResponse } from '@nanny-app/shared';
 
-import { Chip, PressableScale } from '@mobile/components/ui';
+import { BrandLoader, Chip, PressableScale } from '@mobile/components/ui';
 import { useCareLogs } from '@mobile/hooks/useCareLogs';
 import {
   CARE_LOG_FILTER_PILLS,
@@ -89,7 +88,7 @@ export function CareTimeline({ bookingId, title, nannyFirstName }: Props) {
       ) : null}
 
       {isLoading ? (
-        <ActivityIndicator color={colors.primaryDark} />
+        <BrandLoader  />
       ) : entries.length === 0 ? (
         <Text style={styles.empty}>
           {careLogs.length === 0

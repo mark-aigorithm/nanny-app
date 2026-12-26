@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
-import { ActivityIndicator, Image, ScrollView, View } from 'react-native';
+import { Image, ScrollView, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams } from 'expo-router';
 import { formatChildNames } from '@nanny-app/shared';
 
 import { CarePhotoViewer } from '@mobile/components/booking/CarePhotoViewer';
-import { PressableScale, ScreenContainer, StackHeader } from '@mobile/components/ui';
+import { BrandLoader, PressableScale, ScreenContainer, StackHeader } from '@mobile/components/ui';
 import { Text } from '@mobile/components/ui/text';
 import { useBooking } from '@mobile/hooks/useBookings';
 import { useCareLogs } from '@mobile/hooks/useCareLogs';
@@ -41,7 +41,7 @@ export default function CareLogEntryScreen() {
       <ScreenContainer useSafeArea={false}>
         <StackHeader title="Care update" />
         <View style={styles.loading}>
-          <ActivityIndicator color={colors.primaryDark} />
+          <BrandLoader  />
         </View>
       </ScreenContainer>
     );
