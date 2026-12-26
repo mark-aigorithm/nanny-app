@@ -26,7 +26,7 @@ appId: com.nannyapp.mobile
     env:
       EMAIL: ${DELETABLE_EMAIL}
 - extendedWaitUntil:
-    visible: 'Book care'
+    visible: 'Book a nanny'
     timeout: 60000
 
 # ── Account tab → Delete account → confirm ──────────────────────────────────

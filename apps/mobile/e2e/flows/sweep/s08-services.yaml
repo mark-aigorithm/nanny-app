@@ -8,7 +8,7 @@ appId: com.nannyapp.mobile
     env:
       EMAIL: ${MOTHER_EMAIL}
 - extendedWaitUntil:
-    visible: 'Book care'
+    visible: 'Book a nanny'
     timeout: 60000
 
 - tapOn: 'Account'
@@ -26,7 +26,7 @@ appId: com.nannyapp.mobile
 
 - tapOn: 'Services'
 - extendedWaitUntil:
-    visible: 'Packages'
+    visible: 'Care at home, by the hour'
     timeout: 30000
 - waitForAnimationToEnd:
     timeout: 3000
@@ -34,7 +34,18 @@ appId: com.nannyapp.mobile
 - scroll
 - takeScreenshot: s08-03-services-scrolled
 
-- tapOn: 'Packages'
+# Packages live in the Account wallet while she has none.
+- tapOn: 'Account'
+- extendedWaitUntil:
+    visible: 'Wallet'
+    timeout: 30000
+# Under the quick tiles: below the fold on a small phone at 1.3×.
+- scrollUntilVisible:
+    element:
+      text: 'Buy a package'
+    direction: DOWN
+    centerElement: true
+- tapOn: 'Buy a package'
 - extendedWaitUntil:
     visible: 'Choose a package'
     timeout: 30000

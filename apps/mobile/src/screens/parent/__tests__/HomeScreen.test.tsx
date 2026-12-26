@@ -50,7 +50,7 @@ describe('HomeScreen', () => {
     expect(getByText('active-booking-card')).toBeTruthy();
     expect(queryByText(/browsing as a guest/i)).toBeNull();
 
-    fireEvent.press(getByText('Book care'));
+    fireEvent.press(getByText('Book a nanny'));
     expect(mockPush).toHaveBeenCalledWith('/(parent)/book/booking-date-picker');
     expect(useRegisterPromptStore.getState().message).toBeNull();
   });
@@ -66,14 +66,51 @@ describe('HomeScreen', () => {
     expect(mockPush).toHaveBeenCalledWith('/(auth)/role-selection');
   });
 
-  it('turns a guest’s "Book care" into the create-account prompt', () => {
+  it('turns a guest’s "Book a nanny" into the create-account prompt', () => {
     useGuestStore.setState({ isGuest: true });
     const { getByText } = renderHome();
 
-    fireEvent.press(getByText('Book care'));
+    fireEvent.press(getByText('Book a nanny'));
 
     expect(mockPush).not.toHaveBeenCalledWith('/(parent)/book/booking-date-picker');
     expect(useRegisterPromptStore.getState().message).toMatch(/create your free account/i);
+  });
+
+  it('opens each service from the list, with the filter it names', () => {
+    const { getByText } = renderHome();
+
+    fireEvent.press(getByText('Marketplace'));
+    expect(mockPush).toHaveBeenCalledWith({
+      pathname: '/(parent)/(tabs)/community',
+      params: { filter: 'Marketplace' },
+    });
+
+    fireEvent.press(getByText('Events'));
+    expect(mockPush).toHaveBeenCalledWith({
+      pathname: '/(parent)/(tabs)/community',
+      params: { filter: 'Events' },
+    });
+
+    fireEvent.press(getByText('Care Points'));
+    expect(mockPush).toHaveBeenCalledWith('/(parent)/rewards');
+
+    fireEvent.press(getByText('Invite a friend'));
+    expect(mockPush).toHaveBeenCalledWith('/(parent)/refer-a-friend');
+  });
+
+  it('asks a guest to register before Care Points, but lets her browse the community', () => {
+    useGuestStore.setState({ isGuest: true });
+    const { getByText } = renderHome();
+
+    fireEvent.press(getByText('Care Points'));
+    expect(mockPush).not.toHaveBeenCalledWith('/(parent)/rewards');
+    expect(useRegisterPromptStore.getState().message).toMatch(/create your free account/i);
+
+    fireEvent.press(getByText('Community'));
+    expect(mockPush).toHaveBeenCalledWith({
+      pathname: '/(parent)/(tabs)/community',
+      params: { filter: 'All posts' },
+    });
   });
 
   it('reloads everything on screen when pulled down', async () => {

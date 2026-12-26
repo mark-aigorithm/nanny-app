@@ -19,11 +19,11 @@ onFlowComplete:
     env:
       EMAIL: ${MOTHER_EMAIL}
 - extendedWaitUntil:
-    visible: 'Book care'
+    visible: 'Book a nanny'
     timeout: 60000
 - waitForAnimationToEnd:
     timeout: 3000
-- tapOn: 'Book care'
+- tapOn: 'Book a nanny'
 # "Where" is the first section; on a small phone at 1.3x the day rail is below
 # the fold, so wait on the tag rather than on "Pick a day".
 - extendedWaitUntil:

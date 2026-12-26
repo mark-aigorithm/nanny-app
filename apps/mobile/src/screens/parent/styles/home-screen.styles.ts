@@ -10,8 +10,6 @@ import {
   PARENT_TAB_CONTENT_TOP,
 } from '@mobile/theme';
 
-const STEP_NUMBER_SIZE = 28;
-
 export const styles = StyleSheet.create({
   // Scroll
   scrollView: {
@@ -40,88 +38,91 @@ export const styles = StyleSheet.create({
     color: colors.textSecondary,
     marginBottom: spacing.sm,
   },
-  // Book care entry
-  bookCareCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.md,
-    // Opaque, NOT colors.primaryMuted. On Android an elevated view with a
-    // translucent background paints its elevation shadow as a solid slab behind
-    // the tint, so the card reads as a hard grey frame around a lighter inner
-    // box. surfaceMuted is the flat equivalent of primaryMuted composited over
-    // colors.background. Same reason as UpcomingShiftBanner's containerSoon.
-    backgroundColor: colors.surfaceMuted,
-    borderRadius: borderRadius.xl,
-    padding: spacing.lg,
-    ...shadows.sm,
-  },
-  bookCareIcon: {
-    width: 44,
-    height: 44,
-    borderRadius: borderRadius.full,
-    backgroundColor: colors.primaryAction,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  bookCareTitle: {
-    ...typeScale.headingSm,
+  greeting: {
+    ...typeScale.displaySm,
     color: colors.textPrimary,
   },
-  bookCareSubtitle: {
-    ...typeScale.bodyMd,
+
+  // Primary action: photo card. The copy keeps the left half; the photo fills
+  // the right and fades into the card colour so the two read as one surface.
+  heroCard: {
+    minHeight: 180,
+    justifyContent: 'center',
+    backgroundColor: colors.warmLight,
+    borderRadius: borderRadius.xl,
+    overflow: 'hidden',
+    ...shadows.sm,
+  },
+  heroPhotoWrap: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    bottom: 0,
+    width: '50%',
+  },
+  heroPhoto: {
+    width: '100%',
+    height: '100%',
+  },
+  heroPhotoFade: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    left: 0,
+    width: '40%',
+  },
+  heroCopy: {
+    width: '55%',
+    paddingHorizontal: spacing.lg,
+    paddingTop: spacing.lg,
+    gap: spacing.xxs,
+  },
+  heroCardTitle: {
+    ...typeScale.headingLg,
+    color: colors.textPrimary,
+  },
+  heroCardSubtitle: {
+    ...typeScale.bodyLg,
     color: colors.textSecondary,
   },
+  heroButton: {
+    alignSelf: 'flex-start',
+    paddingHorizontal: spacing.lg,
+    paddingTop: spacing.md,
+    paddingBottom: spacing.lg,
+  },
 
-  // How booking works: numbered timeline
-  howSection: {
-    gap: spacing.lg,
-  },
-  howLabel: {
-    ...typeScale.overline,
-    color: colors.textMuted,
-  },
-  stepRow: {
-    flexDirection: 'row',
+  // More services
+  servicesSection: {
     gap: spacing.md,
-    paddingBottom: spacing.xl,
   },
-  stepRowLast: {
-    paddingBottom: 0,
+  servicesCard: {
+    backgroundColor: colors.surface,
+    borderRadius: borderRadius.xl,
+    paddingHorizontal: spacing.lg,
+    ...shadows.sm,
   },
-  // Joins this step's number to the next one's; runs through the row's
-  // bottom padding, under the next number.
-  stepLine: {
-    position: 'absolute',
-    left: STEP_NUMBER_SIZE / 2,
-    top: STEP_NUMBER_SIZE,
-    bottom: 0,
-    width: 1,
-    backgroundColor: colors.warmBorder,
-  },
-  stepNumber: {
-    width: STEP_NUMBER_SIZE,
-    height: STEP_NUMBER_SIZE,
-    borderRadius: borderRadius.full,
-    borderWidth: 1.5,
-    borderColor: colors.primaryDark,
-    backgroundColor: colors.background,
+  serviceRow: {
+    flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
+    gap: spacing.lg,
+    minHeight: 64,
+    paddingVertical: spacing.md,
   },
-  stepNumberText: {
-    ...typeScale.captionBold,
-    color: colors.primaryDark,
+  serviceRowDivider: {
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: colors.warmBorder,
   },
-  stepText: {
+  serviceText: {
     flex: 1,
     gap: spacing.xxs,
   },
-  stepTitle: {
-    ...typeScale.labelMd,
+  serviceTitle: {
+    ...typeScale.headingSm,
     color: colors.textPrimary,
   },
-  stepBody: {
-    ...typeScale.bodySm,
+  serviceDescription: {
+    ...typeScale.bodyMd,
     color: colors.textSecondary,
   },
 

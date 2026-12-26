@@ -21,7 +21,7 @@ import {
 
 /**
  * Mother-facing ID capture prompt shown when a mother without a verified ID
- * taps a gated action (Book care). Mounted once in the parent layout; opened
+ * taps a gated action (Book a nanny). Mounted once in the parent layout; opened
  * via `useIdGateStore` (through `useIdGate`). Dismissable — she can back out
  * and keep browsing, she just can't book until she uploads (upload-then-book).
  */

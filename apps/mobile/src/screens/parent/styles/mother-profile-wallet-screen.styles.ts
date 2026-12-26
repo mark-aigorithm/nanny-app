@@ -113,6 +113,28 @@ export const styles = StyleSheet.create({
     ...typeScale.bodySm,
     color: colors.textMuted,
   },
+  // Only while she has no usable package: a quiet row under the balances.
+  walletOffer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+    minHeight: 56,
+    paddingTop: spacing.md,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: colors.warmBorder,
+  },
+  walletOfferText: {
+    flex: 1,
+    gap: spacing.xxs,
+  },
+  walletOfferTitle: {
+    ...typeScale.labelMd,
+    color: colors.primaryDark,
+  },
+  walletOfferBody: {
+    ...typeScale.bodySm,
+    color: colors.textSecondary,
+  },
 
   // Promo cards (title + subtitle left, icon circle right)
   promoCard: {

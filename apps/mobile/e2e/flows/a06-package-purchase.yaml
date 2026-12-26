@@ -19,11 +19,12 @@ appId: com.nannyapp.mobile
       EMAIL: ${MOTHER_EMAIL}
 
 # ── Buy ────────────────────────────────────────────────────────────────────
-- tapOn: 'Services'
+# Packages aren't a service: the Account wallet offers them while she has none.
+- tapOn: 'Account'
 - extendedWaitUntil:
-    visible: 'Packages'
+    visible: 'Buy a package'
     timeout: 30000
-- tapOn: 'Packages'
+- tapOn: 'Buy a package'
 
 - extendedWaitUntil:
     visible: 'Choose a package'
@@ -105,14 +106,14 @@ appId: com.nannyapp.mobile
 # ── Spend them ─────────────────────────────────────────────────────────────
 # One press is enough: the result screen replaced checkout and My Hours
 # replaced the whole packages flow (list, review, result), so back from My
-# Hours returns to the Services tab the flow was opened from.
+# Hours returns to the Account tab the flow was opened from.
 - back
 - extendedWaitUntil:
-    visible: 'Packages'
+    visible: 'Care hours'
     timeout: 30000
 - tapOn: 'Home'
 - extendedWaitUntil:
-    visible: 'Book care'
+    visible: 'Book a nanny'
     timeout: 30000
 
 - runFlow: _book-to-review.yaml

@@ -101,7 +101,7 @@ appId: com.nannyapp.mobile
     timeout: 60000
 - tapOn: 'Not now'
 - extendedWaitUntil:
-    visible: 'Book care'
+    visible: 'Book a nanny'
     timeout: 60000
 
 # ── Sign out, then back in with the same Google identity ───────────────────
@@ -128,7 +128,7 @@ appId: com.nannyapp.mobile
 - tapOn: 'Use this Google account'
 
 - extendedWaitUntil:
-    visible: 'Book care'
+    visible: 'Book a nanny'
     timeout: 60000
 
 # ── C16: a Google sign-up gets a password ──────────────────────────────────
@@ -188,7 +188,7 @@ appId: com.nannyapp.mobile
     timeout: 20000
 - tapOn: 'Reset password'
 - extendedWaitUntil:
-    visible: 'Book care'
+    visible: 'Book a nanny'
     timeout: 60000
 
 - tapOn: 'Account'
@@ -208,5 +208,5 @@ appId: com.nannyapp.mobile
       EMAIL: ${SOCIAL_REGISTRATION_EMAIL}
       PASSWORD: ${PASSWORD}
 - extendedWaitUntil:
-    visible: 'Book care'
+    visible: 'Book a nanny'
     timeout: 60000

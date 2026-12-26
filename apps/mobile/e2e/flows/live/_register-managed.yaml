@@ -146,7 +146,7 @@ appId: com.nannyapp.mobile
     timeout: 60000
 - tapOn: 'Not now'
 - extendedWaitUntil:
-    visible: 'Book care'
+    visible: 'Book a nanny'
     timeout: 60000
 
 # ── The part a screen cannot show ──────────────────────────────────────────

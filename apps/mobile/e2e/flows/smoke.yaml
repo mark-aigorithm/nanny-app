@@ -11,8 +11,8 @@ appId: com.nannyapp.mobile
     env:
       EMAIL: ${MOTHER_EMAIL}
 
-# The home screen the root gate routes a mother to. "Book care" renders for
+# The home screen the root gate routes a mother to. "Book a nanny" renders for
 # guests too, so the guest card's absence is what proves the session is real —
 # it is the only part of this screen that depends on /auth/me having answered.
-- assertVisible: 'Book care'
+- assertVisible: 'Book a nanny'
 - assertNotVisible: 'Create free account'

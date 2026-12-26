@@ -464,7 +464,7 @@ than a sequence of them:
 | `_launch.yaml` | Cold start with state cleared — five steps, all of them load-bearing (below) |
 | `_sign-in.yaml` | Signs in `${EMAIL}` / `${PASSWORD}` through the email door, from the sign-in screen |
 | `_book-to-review.yaml` | Home → the review step, with a booking that starts in ten minutes |
-| `_book-from-date-picker.yaml` | The date picker → the review step; `_book-to-review.yaml` enters it through "Book care", C20 through a promo link |
+| `_book-from-date-picker.yaml` | The date picker → the review step; `_book-to-review.yaml` enters it through "Book a nanny", C20 through a promo link |
 | `_book-and-pay.yaml` | The above, plus the nanny accepting and a real checkout |
 | `_pay-checkout.yaml` | Types the test card into the open checkout and waits for it to hand back to the app, against the fake or the sandbox |
 | `_relaunch.yaml` | Reopens the app and waits for `${EXPECT}` |

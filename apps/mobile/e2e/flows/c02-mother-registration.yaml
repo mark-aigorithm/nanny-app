@@ -220,5 +220,5 @@ appId: com.nannyapp.mobile
 
 # Registered and signed in — the mother's home.
 - extendedWaitUntil:
-    visible: 'Book care'
+    visible: 'Book a nanny'
     timeout: 60000

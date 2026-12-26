@@ -23,7 +23,7 @@ appId: com.nannyapp.mobile
     visible: "We couldn't find an account for that number. Sign up first."
     timeout: 30000
 - assertNotVisible: "Didn't get it\\?"
-- assertNotVisible: 'Book care'
+- assertNotVisible: 'Book a nanny'
 
 # Nothing may be left squatting on the number.
 - runScript:

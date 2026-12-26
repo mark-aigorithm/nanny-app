@@ -18,7 +18,7 @@ appId: com.nannyapp.mobile
     env:
       EMAIL: ${MOTHER_EMAIL}
 - extendedWaitUntil:
-    visible: 'Book care'
+    visible: 'Book a nanny'
     timeout: 60000
 - extendedWaitUntil:
     visible: '.*Nanny found.*'
@@ -98,7 +98,7 @@ appId: com.nannyapp.mobile
     env:
       TARGET: 'Back to home'
 - extendedWaitUntil:
-    visible: 'Book care'
+    visible: 'Book a nanny'
     timeout: 30000
 - waitForAnimationToEnd:
     timeout: 3000

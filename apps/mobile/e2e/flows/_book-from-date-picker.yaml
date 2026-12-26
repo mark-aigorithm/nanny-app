@@ -3,7 +3,7 @@
 # one child, four hours, no skills.
 #
 # Not a test — the leading underscore keeps run.mjs from treating it as one.
-# _book-to-review.yaml enters through Home's "Book care"; C20 enters through a
+# _book-to-review.yaml enters through Home's "Book a nanny"; C20 enters through a
 # promo link (an announcement or a campaign banner), which lands on the same
 # picker with a code waiting for the review step.
 appId: com.nannyapp.mobile

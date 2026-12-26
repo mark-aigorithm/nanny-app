@@ -35,7 +35,7 @@ onFlowComplete:
     env:
       EMAIL: ${MOTHER_EMAIL}
 - extendedWaitUntil:
-    visible: 'Book care'
+    visible: 'Book a nanny'
     timeout: 60000
 
 # ── The announcement, from the inbox ───────────────────────────────────────
@@ -73,7 +73,7 @@ onFlowComplete:
 - runFlow:
     file: _relaunch.yaml
     env:
-      EXPECT: 'Book care'
+      EXPECT: 'Book a nanny'
 - scrollUntilVisible:
     element: 'E2E ten percent off.*'
     direction: DOWN

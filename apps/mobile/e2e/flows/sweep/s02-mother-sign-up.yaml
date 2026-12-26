@@ -1,5 +1,5 @@
 # UI sweep 02 — a mother's sign-up wizard, end to end, plus the ID gate she
-# meets on her first "Book care". Drives C2's path with the same throwaway
+# meets on her first "Book a nanny". Drives C2's path with the same throwaway
 # account (REGISTRATION), which the seeder wipes before every flow.
 appId: com.nannyapp.mobile
 ---
@@ -210,12 +210,12 @@ appId: com.nannyapp.mobile
 # the permission, so Enable goes straight on.
 - tapOn: 'Enable notifications'
 - extendedWaitUntil:
-    visible: 'Book care'
+    visible: 'Book a nanny'
     timeout: 60000
 - waitForAnimationToEnd:
     timeout: 3000
 - takeScreenshot: s02-21-home-new-mother
-- tapOn: 'Book care'
+- tapOn: 'Book a nanny'
 - extendedWaitUntil:
     visible: 'Verify your identity'
     timeout: 30000
