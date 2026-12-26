@@ -81,7 +81,7 @@ sections the superuser granted, stored as a JSON map in `users.admin_permissions
 
 | Variable | Required | Source | Description |
 |---|---|---|---|
-| `DATABASE_URL` | yes | Secrets Manager | PostgreSQL connection string |
+| `DATABASE_URL` | yes | Host environment | PostgreSQL connection string |
 
 **Production rule:** secrets live in the host's environment, never in the repo. Today that is the Vercel project's environment variables (see root CLAUDE.md → Deployment); the planned ECS setup injects them from SSM Parameter Store (`infra/scripts/put-secrets.sh`). `.env` files are for local dev only and must never be committed.
 
@@ -244,6 +244,14 @@ for either. Other routes that list bookings (dashboards, account deletion) don't
 Run `pnpm db:migrate` against production before merging — without the `MISSED` enum value every
 sweep's first write fails (logged, not thrown, so lapsed bookings just stay as they were).
 
+**Known bug: overlapping payment captures can report a booking as paid twice**
+`captureAndConfirmBooking` (`services/paymob.service.ts`) reads the payment as `PENDING`, then updates
+it by id without re-checking the status. If two captures of one payment overlap (a webhook and the
+app's sync call, or a reconciliation sweep), both can proceed; the second finds the booking already
+CONFIRMED and sends the "already paid" alert for money taken once. The extension, adjustment and
+package captures read and update the same way. The fix is one conditional update that stops when it
+matches no row. Until then keep `api_max_tasks = 1` on AWS (`infra/README.md`).
+
 **The password-reset email is Firebase's; its link lands on our page**
 The app's "Forgot password" calls Firebase's `sendPasswordResetEmail`, so Firebase's mailer sends
 it — not our SMTP, and nothing lands in `email_logs`. Firebase takes no template per request, and
@@ -320,10 +328,10 @@ what a new one saved. The open request pool gets the snapshot without names or `
 Prisma does not natively support PostGIS `geography` columns — they appear as `Unsupported("geography(...)")` in the schema. Radius searches must use raw SQL (`prisma.$queryRaw`). Keep these queries in `nannies.service.ts`, never in routes.
 
 **Firebase Private Key newlines**
-When storing the private key in AWS Secrets Manager or `.env`, the literal `\n` characters must be replaced with real newlines before passing to the Firebase SDK. Handle this in `config.ts`.
+When storing the private key in the host's environment or `.env`, the literal `\n` characters must be replaced with real newlines before passing to the Firebase SDK. Handle this in `config.ts`.
 
 **ECS task role vs. execution role**
 ECS has two IAM roles:
-- **Execution role**: used by ECS to pull ECR image and read Secrets Manager at startup.
-- **Task role**: used by the running container for S3, SQS, etc. at runtime.
+- **Execution role**: used by ECS to pull the image from ECR and read Parameter Store at startup.
+- **Task role**: none yet; the running container calls no AWS services. Add one in `infra/api.tf` when it does.
 Don't conflate them — apply least-privilege to each separately.

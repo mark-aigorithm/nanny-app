@@ -18,19 +18,16 @@ NannyApp is a two-sided marketplace connecting parents with nannies.
                          ▼
 ┌─────────────────────────────────────────────────────────┐
 │             Backend API (Express + TypeScript)           │
-│  ECS Fargate │ REST │ Zod validation │ Prisma ORM        │
+│  Vercel │ REST │ Zod validation │ Prisma ORM             │
 └──────┬───────┴──────────────────────┬───────────────────┘
        │                              │
-  PostgreSQL                        Redis
-  (RDS, PostGIS)              (ElastiCache, rate limit,
-                                sessions, cache)
-       │
-  Firebase Admin SDK          AWS S3 + CloudFront
-  (JWT verify, FCM push)      (profile photos, assets)
-
-  Firestore (realtime)        SQS + Lambda
-  (live location tracking)    (async notification jobs)
+  PostgreSQL                  Firebase
+  (Neon, PostGIS)             (Auth, FCM push, Storage for
+                               profile photos and ID documents)
 ```
+
+This is what runs today. Planned, not running yet: AWS hosting (`infra/README.md`), Redis,
+Firestore live tracking, and SQS + Lambda jobs.
 
 ---
 
@@ -42,15 +39,15 @@ NannyApp is a two-sided marketplace connecting parents with nannies.
 | Backend | Express + TypeScript | Lightweight, widely understood, easy to deploy on Fargate |
 | Database | PostgreSQL + PostGIS | Relational integrity + native geospatial for radius nanny search |
 | ORM | Prisma | Type-safe queries, auto-generated client, migration management |
-| Cache / Rate limit | Redis (ElastiCache) | Fast session data, Redis-backed rate limiter, short-lived cache |
+| Cache / Rate limit (planned) | Redis (ElastiCache) | Fast session data, Redis-backed rate limiter, short-lived cache |
 | Auth | Firebase Auth | Handles OAuth, email/password, phone auth, JWT out of the box |
 | Realtime | Firestore | Live nanny location tracking without managing WebSocket infra |
 | Push | Firebase Cloud Messaging | Cross-platform push, integrates naturally with Firebase Auth |
-| Storage | S3 + CloudFront | Scalable object storage + CDN for profile photos/assets |
-| Hosting | ECS Fargate | Serverless container management, no EC2 to patch |
-| Async jobs | Lambda + SQS | Decouple notification delivery from request path |
+| Storage | Firebase Storage | The apps upload directly, authorised by Firebase Auth; S3 + CloudFront is a possible later move |
+| Hosting | Vercel; ECS Express Mode on Fargate planned | Always-on containers with no servers to patch, so background jobs can run |
+| Async jobs (planned) | Lambda + SQS | Decouple notification delivery from request path |
 | IaC | Terraform (`infra/`, not applied yet) | One tool for AWS and anything outside it |
-| CI/CD | GitHub Actions + CodePipeline | GitHub Actions for PR checks; CodePipeline for ECR → ECS deploy |
+| CI/CD | GitHub Actions + Vercel Git deploys | Actions checks PRs, Vercel deploys on merge; AWS releases will use `infra/scripts/deploy.sh` |
 | Monorepo | pnpm workspaces + Turborepo | Fast installs, intelligent task caching |
 | Validation | Zod | Single source of truth for types (inferred from schema) |
 
