@@ -10,9 +10,10 @@ const ConfigSchema = z.object({
   PORT: z.coerce.number().int().positive().default(3000),
   DATABASE_URL: z.string().min(1, 'DATABASE_URL is required'),
 
-  // Firebase Admin credentials. In production these come from AWS Secrets
-  // Manager; in dev they come from .env. The private key is stored with
-  // literal `\n` sequences and must be unescaped before passing to the SDK.
+  // Firebase Admin credentials. In production these come from the host's
+  // environment (on AWS, SSM Parameter Store); in dev they come from .env. The
+  // private key is stored with literal `\n` sequences and must be unescaped
+  // before passing to the SDK.
   FIREBASE_PROJECT_ID: z.string().min(1, 'FIREBASE_PROJECT_ID is required'),
   FIREBASE_CLIENT_EMAIL: z.string().email('FIREBASE_CLIENT_EMAIL must be an email'),
   FIREBASE_PRIVATE_KEY: z.string().min(1, 'FIREBASE_PRIVATE_KEY is required'),

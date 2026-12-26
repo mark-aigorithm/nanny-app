@@ -1,0 +1,15 @@
+# Build context for apps/backend/Dockerfile is the repo root. Allow only what it copies.
+*
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!tsconfig.json
+!apps
+apps/*
+!apps/backend
+!packages
+**/node_modules
+**/dist
+**/coverage
+**/.env*
+**/.turbo

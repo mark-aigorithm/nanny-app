@@ -49,7 +49,7 @@ NannyApp is a two-sided marketplace connecting parents with nannies.
 | Storage | S3 + CloudFront | Scalable object storage + CDN for profile photos/assets |
 | Hosting | ECS Fargate | Serverless container management, no EC2 to patch |
 | Async jobs | Lambda + SQS | Decouple notification delivery from request path |
-| IaC | AWS CDK v2 (TypeScript) | Type-safe infra, same language as app code |
+| IaC | Terraform (`infra/`, not applied yet) | One tool for AWS and anything outside it |
 | CI/CD | GitHub Actions + CodePipeline | GitHub Actions for PR checks; CodePipeline for ECR → ECS deploy |
 | Monorepo | pnpm workspaces + Turborepo | Fast installs, intelligent task caching |
 | Validation | Zod | Single source of truth for types (inferred from schema) |
@@ -71,8 +71,8 @@ nanny-app/
 ├── packages/
 │   ├── shared/              # Zod schemas + inferred TS types (shared by all)
 │   └── config/              # ESLint, TypeScript, Prettier shared configs
-├── infra/                   # AWS CDK v2 stack
-├── .github/workflows/       # ci.yml, deploy-backend.yml, deploy-infra.yml
+├── infra/                   # Terraform for AWS (see infra/README.md)
+├── .github/workflows/       # ci.yml, deploy-backend.yml, infra.yml
 ├── turbo.json
 ├── pnpm-workspace.yaml
 └── package.json
@@ -247,8 +247,9 @@ integration suites always use the fake.
   the target database. Check how that is done before shipping a schema change.
 
 ### Infrastructure
-1. **Changes to `/infra`** on a PR trigger `cdk diff` — output posted as PR comment
-2. **Merge to `main`** triggers `cdk deploy` for changed stacks
+`infra/` holds the Terraform for the planned AWS setup (ECS Express Mode, RDS, S3 + CloudFront). It has
+not been applied to any account. PRs that touch it run offline checks (`infra.yml`); nothing deploys
+automatically. First deployment, releases and the cutover from Vercel/Neon: [infra/README.md](../infra/README.md).
 
 ### Mobile
 - EAS Update (OTA) is **not configured yet** — no `expo-updates` dependency, no channels in `eas.json`, no `updates`/`runtimeVersion` in `app.config.ts` — so every mobile change, JS-only or not, currently ships as a new binary via EAS Build
@@ -274,7 +275,7 @@ integration suites always use the fake.
 - [ ] Backend API tested
 - [ ] Mobile navigation wired up
 - [ ] Mobile screens implemented
-- [ ] CDK stack deployed to staging
+- [ ] Terraform applied to an AWS account
 - [ ] CI/CD green
 - [ ] Production launch
 

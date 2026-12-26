@@ -1,0 +1,22 @@
+# Copy to terraform.tfvars. No secrets in here: those go through scripts/put-secrets.sh.
+
+# Turn on once the secrets are uploaded. scripts/deploy.sh supplies image_tag.
+deploy_service = false
+
+app_environment = {
+  FIREBASE_PROJECT_ID   = "nanny-now-d8518"
+  FIREBASE_CLIENT_EMAIL = ""
+  GMAIL_USER            = ""
+
+  PAYMOB_PUBLIC_KEY         = ""
+  PAYMOB_PAYMENT_METHOD_IDS = ""
+  # This API's own address, no trailing slash. Payments stay off until it is set.
+  PUBLIC_API_URL = ""
+}
+
+app_secrets = [
+  "FIREBASE_PRIVATE_KEY",
+  "GMAIL_APP_PASSWORD",
+  "PAYMOB_SECRET_KEY",
+  "PAYMOB_HMAC_SECRET",
+]

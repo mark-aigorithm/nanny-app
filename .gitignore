@@ -54,9 +54,13 @@ apps/mobile/android
 apps/mobile/ios
 apps/mobile/web-build
 
-# CDK
-infra/cdk.out
-cdk.context.json
+# Terraform (infra/.terraform.lock.hcl IS committed)
+infra/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+infra/terraform.tfvars
+infra/backend.hcl
 
 # AWS
 *.pem

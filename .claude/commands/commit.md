@@ -10,7 +10,7 @@ Commit all current changes following this process:
    - `node_modules/` — dependencies
    - `dist/`, `build/` — build outputs
    - `.expo/` — Expo cache
-   - `cdk.out/` — CDK synth output
+   - `*.tfstate`, `infra/terraform.tfvars`, `infra/backend.hcl` — Terraform state and local settings
    - `apps/mobile/src/preview-entry-generated.tsx` — generated file
 3. If any of these are missing from `.gitignore`, add them BEFORE committing.
 4. If any file looks like it contains secrets (API keys, tokens, passwords, private keys), do NOT commit it — add to `.gitignore` and warn the user.
@@ -21,7 +21,7 @@ Group changes by area/purpose. Common groupings:
 - **Shared package**: `packages/shared/` (Zod schemas, types)
 - **Backend**: `apps/backend/` (routes, services, middleware, prisma)
 - **Mobile**: `apps/mobile/` (screens, components, hooks, navigation)
-- **Infra (CDK)**: `infra/` (stacks, constructs)
+- **Infra (Terraform)**: `infra/`
 - **Docs**: `CLAUDE.md`, `README.md`
 - **Dependencies**: `package.json`, `pnpm-lock.yaml` (group with the changes that required them)
 
