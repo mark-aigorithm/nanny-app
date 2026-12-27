@@ -24,9 +24,9 @@ onFlowComplete:
       EMAIL: ${MOTHER_EMAIL}
 
 - extendedWaitUntil:
-    visible: 'Book care'
+    visible: 'Book a nanny'
     timeout: 60000
-- tapOn: 'Book care'
+- tapOn: 'Book a nanny'
 - extendedWaitUntil:
     visible: 'Pick a day'
     timeout: 30000

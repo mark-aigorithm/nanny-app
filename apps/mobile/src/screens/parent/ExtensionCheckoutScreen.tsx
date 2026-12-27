@@ -3,7 +3,6 @@ import {
   View,
   Pressable,
   StatusBar,
-  ActivityIndicator,
   Platform,
 } from 'react-native';
 import { Text } from '@mobile/components/ui/text';
@@ -23,6 +22,7 @@ import {
 } from '@mobile/lib/paymobCheckout';
 import { isPaymobPaymentRedirect } from '@mobile/lib/paymobRedirect';
 import { styles } from './styles/extension-checkout-screen.styles';
+import { BrandLoader } from '@mobile/components/ui';
 
 /**
  * Paymob checkout for extra hours on a shift that is already running.
@@ -152,7 +152,7 @@ export default function ExtensionCheckoutScreen() {
       >
         {isStarting && (
           <View style={styles.webviewLoading}>
-            <ActivityIndicator color={colors.primaryDark} size="large" />
+            <BrandLoader size="lg" />
             <Text style={styles.webviewLoadingText}>Preparing checkout…</Text>
           </View>
         )}

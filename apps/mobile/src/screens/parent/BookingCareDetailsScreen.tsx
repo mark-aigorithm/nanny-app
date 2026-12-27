@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { View, ScrollView, TouchableOpacity, Pressable, ActivityIndicator } from 'react-native';
+import { View, ScrollView, TouchableOpacity, Pressable } from 'react-native';
 import { Text } from '@mobile/components/ui/text';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter, useLocalSearchParams } from 'expo-router';
@@ -19,7 +19,7 @@ import {
 } from '@nanny-app/shared';
 
 import { colors, spacing } from '@mobile/theme';
-import { Button, Chip } from '@mobile/components/ui';
+import { BrandLoader, Button, Chip } from '@mobile/components/ui';
 import { usePricingConfig } from '@mobile/hooks/useBookings';
 import { useChildren, useCreateChild, useUpdateChild } from '@mobile/hooks/useChildren';
 import { getApiErrorMessage } from '@mobile/lib/api';
@@ -294,7 +294,7 @@ export default function BookingCareDetailsScreen() {
 
         {childrenLoading ? (
           <View style={styles.childrenState}>
-            <ActivityIndicator color={colors.primaryDark} />
+            <BrandLoader  />
           </View>
         ) : childrenError ? (
           <View style={styles.childrenState}>

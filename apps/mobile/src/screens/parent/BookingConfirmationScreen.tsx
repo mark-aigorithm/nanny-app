@@ -4,7 +4,6 @@ import {
   TouchableOpacity,
   Image,
   ScrollView,
-  ActivityIndicator,
   Animated,
   Easing,
 } from 'react-native';
@@ -16,6 +15,7 @@ import { BookingStatus, PaymentStatus, type BookingResponse } from '@nanny-app/s
 
 import { colors, spacing } from '@mobile/theme';
 import {
+  BrandLoader,
   Button,
   PressableScale,
   PulseRings,
@@ -179,7 +179,7 @@ export default function BookingConfirmationScreen() {
   if (isLoading || !booking) {
     return (
       <View style={styles.loadingState}>
-        <ActivityIndicator color={colors.primaryDark} />
+        <BrandLoader  />
       </View>
     );
   }

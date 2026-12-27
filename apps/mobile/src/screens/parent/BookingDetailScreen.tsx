@@ -1,10 +1,10 @@
 import React, { useEffect, useRef } from 'react';
-import { View, ScrollView, ActivityIndicator } from 'react-native';
+import { View, ScrollView } from 'react-native';
 import { Text } from '@mobile/components/ui/text';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { colors, spacing } from '@mobile/theme';
-import { PressableScale, ScreenContainer, StackHeader } from '@mobile/components/ui';
+import { BrandLoader, PressableScale, ScreenContainer, StackHeader } from '@mobile/components/ui';
 import ParentStartPinCard from '@mobile/components/ParentStartPinCard';
 import ParentExtensionCard from '@mobile/components/ParentExtensionCard';
 import { AmountDueCard } from '@mobile/components/booking/AmountDueCard';
@@ -104,7 +104,7 @@ export default function BookingDetailScreen() {
       <ScreenContainer useSafeArea={false}>
         <StackHeader title="Booking details" onBack={handleBack} />
         <View style={styles.loading}>
-          <ActivityIndicator color={colors.primaryDark} />
+          <BrandLoader  />
         </View>
       </ScreenContainer>
     );

@@ -13,7 +13,7 @@ appId: com.nannyapp.mobile
     env:
       EMAIL: ${MOTHER_EMAIL}
 - extendedWaitUntil:
-    visible: 'Book care'
+    visible: 'Book a nanny'
     timeout: 60000
 - tapOn: 'Services'
 - extendedWaitUntil:

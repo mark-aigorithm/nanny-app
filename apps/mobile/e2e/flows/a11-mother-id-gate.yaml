@@ -23,9 +23,9 @@ appId: com.nannyapp.mobile
 # She reaches her home screen like anyone else. The gate is on the action, not
 # on the app.
 - extendedWaitUntil:
-    visible: 'Book care'
+    visible: 'Book a nanny'
     timeout: 60000
-- tapOn: 'Book care'
+- tapOn: 'Book a nanny'
 
 - extendedWaitUntil:
     visible: 'Verify your identity'
@@ -43,7 +43,7 @@ appId: com.nannyapp.mobile
 - tapOn: 'Submit for review'
 # Submit closes the gate, so this is also the proof the upload was accepted.
 - extendedWaitUntil:
-    visible: 'Book care'
+    visible: 'Book a nanny'
     timeout: 30000
 - assertNotVisible: 'Verify your identity'
 
@@ -61,7 +61,7 @@ appId: com.nannyapp.mobile
 - runFlow:
     file: _relaunch.yaml
     env:
-      EXPECT: 'Book care'
+      EXPECT: 'Book a nanny'
 
 # Straight through this time, and all the way to a real request — so this
 # asserts the server agrees with the app about her, not just that a modal

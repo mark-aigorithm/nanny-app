@@ -21,7 +21,7 @@ import { useRefetchOnFocus } from '@mobile/hooks/useRefetchOnFocus';
 import { useRewardWallet } from '@mobile/hooks/useRewards';
 import { usePendingSurveys } from '@mobile/hooks/useSurveys';
 import { useFloatingNavClearance } from '@mobile/hooks/useBottomInset';
-import { currentPackageLabel } from '@mobile/lib/currentPackage';
+import { currentPackageLabel, usablePackages } from '@mobile/lib/currentPackage';
 import { useUserProfileStore } from '@mobile/store/userProfileStore';
 import { colors, spacing } from '@mobile/theme';
 import { styles } from './styles/mother-profile-wallet-screen.styles';
@@ -57,6 +57,9 @@ export default function MotherProfileWalletScreen() {
   const hoursValue = packageHours ? `${packageHours.availableHours}h` : '—';
   // Which package those hours come from — or that there isn't one.
   const hoursCaption = packageHours ? currentPackageLabel(packageHours) : 'available';
+  // Packages are a way to pay for care, not a service, so they're offered here,
+  // next to her hours, and only while she has none to draw from.
+  const offerPackage = packageHours ? usablePackages(packageHours).length === 0 : false;
   const pointsValue = rewardWallet ? rewardWallet.pointsBalance.toLocaleString() : '—';
 
   const displayName = profile
@@ -133,7 +136,7 @@ export default function MotherProfileWalletScreen() {
           ))}
         </FadeInView>
 
-        {/* Wallet: what she holds. Buying lives on the Services tab. */}
+        {/* Wallet: what she holds, plus a way to buy hours when she holds none. */}
         {!isGuest && (
           <FadeInView index={1} style={styles.walletCard}>
             <Text style={styles.walletTitle}>Wallet</Text>
@@ -163,6 +166,20 @@ export default function MotherProfileWalletScreen() {
                 <Text style={styles.walletCaption}>points</Text>
               </PressableScale>
             </View>
+            {offerPackage && (
+              <PressableScale
+                style={styles.walletOffer}
+                onPress={() => router.push('/(parent)/packages' as never)}
+                accessibilityRole="button"
+                accessibilityLabel="Buy a package. Prepay care hours and pay less per hour"
+              >
+                <View style={styles.walletOfferText}>
+                  <Text style={styles.walletOfferTitle}>Buy a package</Text>
+                  <Text style={styles.walletOfferBody}>Prepay care hours and pay less per hour</Text>
+                </View>
+                <Ionicons name="chevron-forward" size={20} color={colors.primaryDark} />
+              </PressableScale>
+            )}
           </FadeInView>
         )}
 

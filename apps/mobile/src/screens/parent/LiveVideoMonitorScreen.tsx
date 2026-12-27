@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { View, ScrollView, Pressable, ActivityIndicator } from 'react-native';
+import { View, ScrollView, Pressable } from 'react-native';
 import { Text } from '@mobile/components/ui/text';
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { VLCPlayer } from 'react-native-vlc-media-player';
 
-import { Button } from '@mobile/components/ui';
+import { BrandLoader, Button } from '@mobile/components/ui';
 import { useBookingCamera, useNotifyNannyCamera } from '@mobile/hooks/useBookingCamera';
 import { useBottomBarPadding } from '@mobile/hooks/useBottomInset';
 import { getApiErrorMessage } from '@mobile/lib/api';
@@ -85,7 +85,7 @@ export default function LiveVideoMonitorScreen() {
         <View style={styles.videoContainer}>
           {isLoading ? (
             <View style={styles.videoPlaceholder}>
-              <ActivityIndicator color={colors.primaryDark} />
+              <BrandLoader  />
             </View>
           ) : error ? (
             <View style={styles.videoPlaceholder}>

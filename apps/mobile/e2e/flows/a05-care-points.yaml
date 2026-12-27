@@ -103,7 +103,7 @@ appId: com.nannyapp.mobile
 # ── The balance again ──────────────────────────────────────────────────────
 - tapOn: 'Back to home'
 - extendedWaitUntil:
-    visible: 'Book care'
+    visible: 'Book a nanny'
     timeout: 30000
 - tapOn: 'Account'
 - extendedWaitUntil:

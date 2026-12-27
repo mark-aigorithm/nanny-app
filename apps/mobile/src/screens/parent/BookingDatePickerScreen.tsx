@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useCallback, useEffect } from 'react';
-import { View, ScrollView, Pressable, StatusBar, ActivityIndicator } from 'react-native';
+import { View, ScrollView, Pressable, StatusBar } from 'react-native';
 import { Text } from '@mobile/components/ui/text';
 import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect, useNavigation, useRouter } from 'expo-router';
@@ -22,7 +22,7 @@ import {
 import BookingStepProgress from '@mobile/components/BookingStepProgress';
 import BookingSummaryBar from '@mobile/components/BookingSummaryBar';
 import BookingLocationSection from '@mobile/components/BookingLocationSection';
-import { Stepper } from '@mobile/components/ui';
+import { BrandLoader, Stepper } from '@mobile/components/ui';
 import { ADDRESSES_KEY } from '@mobile/hooks/useAddresses';
 import { fmtBookingDate, useBookingOptions, usePricingConfig } from '@mobile/hooks/useBookings';
 import { usePendingPromoStore } from '@mobile/store/pendingPromoStore';
@@ -633,7 +633,7 @@ export default function BookingDatePickerScreen() {
       >
         <BookingStepProgress step={1} title="Where and when do you need care?" />
 
-        {isLoading && <ActivityIndicator color={colors.primaryDark} />}
+        {isLoading && <BrandLoader  />}
         {error != null && (
           <Text style={styles.availabilityError}>
             Couldn’t load available times. Pull back and try again.

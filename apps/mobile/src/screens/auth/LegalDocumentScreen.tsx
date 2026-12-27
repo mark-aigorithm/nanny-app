@@ -1,13 +1,13 @@
 import React from 'react';
-import { ActivityIndicator, ScrollView, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { Text } from '@mobile/components/ui/text';
 import { useLocalSearchParams } from 'expo-router';
 import { LegalDocumentKeySchema } from '@nanny-app/shared';
 
-import { Button, ScreenContainer, StackHeader } from '@mobile/components/ui';
+import { BrandLoader, Button, ScreenContainer, StackHeader } from '@mobile/components/ui';
 import { useLegalDocument } from '@mobile/hooks/useSupport';
 import { useBottomBarPadding } from '@mobile/hooks/useBottomInset';
-import { colors, spacing } from '@mobile/theme';
+import { spacing } from '@mobile/theme';
 
 import { styles } from './styles/legal-document-screen.styles';
 
@@ -32,7 +32,7 @@ export default function LegalDocumentScreen() {
       <ScrollView style={styles.scroll} contentContainerStyle={[styles.content, { paddingBottom: bottomPadding }]}>
         {isLoading && (
           <View style={styles.center}>
-            <ActivityIndicator color={colors.primaryDark} accessibilityLabel="Loading" />
+            <BrandLoader accessibilityLabel="Loading" />
           </View>
         )}
         {isError && (

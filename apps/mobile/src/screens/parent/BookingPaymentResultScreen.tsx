@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { View, TouchableOpacity, ActivityIndicator } from 'react-native';
+import { View, TouchableOpacity } from 'react-native';
 import { Text } from '@mobile/components/ui/text';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter, useLocalSearchParams } from 'expo-router';
@@ -11,6 +11,7 @@ import { useHardwareBack } from '@mobile/hooks/useHardwareBack';
 import { useBooking, useSyncPaymobPayment } from '@mobile/hooks/useBookings';
 import { bookingFlowRetryParams, type BookingFlowParams } from '@mobile/lib/bookingDraft';
 import { styles } from './styles/booking-payment-result-screen.styles';
+import { BrandLoader } from '@mobile/components/ui';
 
 type Outcome = 'loading' | 'success' | 'failure' | 'pending' | 'stalled';
 
@@ -154,7 +155,7 @@ export default function BookingPaymentResultScreen() {
   if (bookingId && (outcome === 'loading' || outcome === 'pending')) {
     return (
       <View style={styles.loaderWrap}>
-        <ActivityIndicator color={colors.primaryDark} size="large" />
+        <BrandLoader size="lg" />
         <Text style={styles.loaderText}>
           {outcome === 'pending' ? 'Still processing your payment…' : 'Confirming your payment…'}
         </Text>

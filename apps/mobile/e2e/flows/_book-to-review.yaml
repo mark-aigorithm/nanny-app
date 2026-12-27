@@ -5,9 +5,9 @@
 # Not a test — the leading underscore keeps run.mjs from treating it as one.
 # It stops short of submitting: the review step is where promo codes, Care
 # Points and packages live, so each flow does its own thing there. Everything
-# after "Book care" lives in _book-from-date-picker.yaml, which C20 also uses.
+# after "Book a nanny" lives in _book-from-date-picker.yaml, which C20 also uses.
 appId: com.nannyapp.mobile
 ---
-- assertVisible: 'Book care'
-- tapOn: 'Book care'
+- assertVisible: 'Book a nanny'
+- tapOn: 'Book a nanny'
 - runFlow: _book-from-date-picker.yaml

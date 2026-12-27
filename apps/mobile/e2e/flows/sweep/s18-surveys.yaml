@@ -54,7 +54,7 @@ appId: com.nannyapp.mobile
 
 # ── The profile's Surveys card ─────────────────────────────────────────────
 - extendedWaitUntil:
-    visible: 'Book care'
+    visible: 'Book a nanny'
     timeout: 30000
 - tapOn: 'Account'
 - extendedWaitUntil:
@@ -133,7 +133,7 @@ appId: com.nannyapp.mobile
 # ── The skipped one, answered from the list; then the list is empty ────────
 # A sent survey leads home (16d95737), so the list is reopened from Account.
 - extendedWaitUntil:
-    visible: 'Book care'
+    visible: 'Book a nanny'
     timeout: 30000
 - tapOn: 'Account'
 - extendedWaitUntil:
@@ -167,7 +167,7 @@ appId: com.nannyapp.mobile
 
 # Nothing left to answer, so the card is gone.
 - extendedWaitUntil:
-    visible: 'Book care'
+    visible: 'Book a nanny'
     timeout: 30000
 - tapOn: 'Account'
 - extendedWaitUntil:
@@ -182,7 +182,7 @@ appId: com.nannyapp.mobile
 # nav bar's Home key, which carries the same label.
 - back
 - extendedWaitUntil:
-    visible: 'Book care'
+    visible: 'Book a nanny'
     timeout: 30000
 - tapOn: 'Open notifications'
 - extendedWaitUntil:

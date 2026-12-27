@@ -1,5 +1,6 @@
 import { Redirect } from 'expo-router';
 
+import { LoadingScreen } from '@mobile/components/ui';
 import { useRootGate } from '@mobile/hooks/useRootGate';
 import CouldNotConnectScreen from '@mobile/screens/CouldNotConnectScreen';
 
@@ -15,7 +16,8 @@ export default function Index() {
 
   switch (gate.kind) {
     case 'wait':
-      return null;
+      // Under the launch intro at first; on a slow /auth/me it's what she sees next.
+      return <LoadingScreen />;
     case 'redirect':
       return <Redirect href={gate.href} />;
     case 'error':

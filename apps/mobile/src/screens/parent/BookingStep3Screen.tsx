@@ -4,7 +4,6 @@ import {
   View,
   Pressable,
   StatusBar,
-  ActivityIndicator,
   Platform,
 } from 'react-native';
 import { Text } from '@mobile/components/ui/text';
@@ -23,7 +22,7 @@ import BookingStepProgress from '@mobile/components/BookingStepProgress';
 
 import { colors, spacing } from '@mobile/theme';
 
-import { Button, IconCircle } from '@mobile/components/ui';
+import { BrandLoader, Button, IconCircle } from '@mobile/components/ui';
 
 import { useBooking, useConfirmFreeBooking, usePaymobCheckout } from '@mobile/hooks/useBookings';
 import { useBottomBarPadding } from '@mobile/hooks/useBottomInset';
@@ -439,7 +438,7 @@ export default function BookingStep3Screen() {
 
           <View style={styles.webviewLoading}>
 
-            <ActivityIndicator color={colors.primaryDark} size="large" />
+            <BrandLoader size="lg" />
 
             <Text style={styles.webviewLoadingText}>Preparing checkout…</Text>
 
@@ -538,7 +537,7 @@ export default function BookingStep3Screen() {
 
               <View style={styles.webviewLoading}>
 
-                <ActivityIndicator color={colors.primaryDark} />
+                <BrandLoader  />
 
               </View>
 

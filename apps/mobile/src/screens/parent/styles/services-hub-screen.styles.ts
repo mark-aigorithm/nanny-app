@@ -9,6 +9,8 @@ import {
   shadows,
 } from '@mobile/theme';
 
+const STEP_NUMBER_SIZE = 24;
+
 export const styles = StyleSheet.create({
   scrollView: {
     flex: 1,
@@ -16,51 +18,105 @@ export const styles = StyleSheet.create({
   scrollContent: {
     paddingHorizontal: screenPadding,
     paddingTop: spacing.xs,
-    gap: spacing.lg,
+    gap: spacing['2xl'],
   },
 
-  // Hero tile: Book a Nanny
-  heroTile: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.lg,
-    // Opaque, NOT colors.primaryMuted — a translucent background under an
-    // elevation shadow renders as a grey slab on Android (see bookCareCard).
-    backgroundColor: colors.surfaceMuted,
+  // Booking care: peach, like the booking card on Home, so the two read as
+  // the same action.
+  bookingCard: {
+    backgroundColor: colors.warmLight,
     borderRadius: borderRadius['2xl'],
     padding: spacing.xl,
+    gap: spacing.lg,
     ...shadows.sm,
   },
-  heroTextWrap: {
-    flex: 1,
+  bookingText: {
+    gap: spacing.xs,
   },
-  heroTitle: {
+  bookingTitle: {
+    ...typeScale.headingLg,
+    color: colors.textPrimary,
+  },
+  bookingBody: {
+    ...typeScale.bodyMd,
+    color: colors.textSecondary,
+  },
+  // Wraps under itself at large text instead of squeezing the labels.
+  steps: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    columnGap: spacing.lg,
+    rowGap: spacing.sm,
+  },
+  step: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.xs,
+  },
+  stepNumber: {
+    width: STEP_NUMBER_SIZE,
+    height: STEP_NUMBER_SIZE,
+    borderRadius: borderRadius.full,
+    borderWidth: 1.5,
+    borderColor: colors.primaryDark,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  stepNumberText: {
+    ...typeScale.captionBold,
+    color: colors.primaryDark,
+  },
+  stepLabel: {
+    ...typeScale.labelMd,
+    color: colors.textPrimary,
+  },
+
+  // Grouped lists
+  group: {
+    gap: spacing.md,
+  },
+  groupTitle: {
     ...typeScale.headingMd,
     color: colors.textPrimary,
   },
-  heroSubtitle: {
+  list: {
+    backgroundColor: colors.surface,
+    borderRadius: borderRadius.xl,
+    paddingHorizontal: spacing.lg,
+    ...shadows.sm,
+  },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+    minHeight: 72,
+    paddingVertical: spacing.md,
+  },
+  rowDivider: {
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: colors.warmBorder,
+  },
+  rowText: {
+    flex: 1,
+    gap: spacing.xxs,
+  },
+  rowTitle: {
+    ...typeScale.headingSm,
+    color: colors.textPrimary,
+  },
+  rowDescription: {
     ...typeScale.bodySm,
     color: colors.textSecondary,
-    marginTop: spacing.xxs,
   },
-
-  // 2-column tile grid
-  grid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: spacing.lg,
+  pointsPill: {
+    flexShrink: 0,
+    backgroundColor: colors.tintYellow,
+    borderRadius: borderRadius.full,
+    paddingHorizontal: spacing.sm,
+    paddingVertical: spacing.xxs,
   },
-  tile: {
-    flexBasis: '45%',
-    flexGrow: 1,
-    backgroundColor: colors.surfaceMuted,
-    borderRadius: borderRadius.xl,
-    padding: spacing.xl,
-    gap: spacing.md,
-    minHeight: 104,
-  },
-  tileLabel: {
-    ...typeScale.labelMd,
-    color: colors.textPrimary,
+  pointsPillText: {
+    ...typeScale.captionBold,
+    color: colors.tintAmber,
   },
 });

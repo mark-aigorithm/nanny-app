@@ -19,7 +19,7 @@ appId: com.nannyapp.mobile
     env:
       EMAIL: ${MOTHER_EMAIL}
 - extendedWaitUntil:
-    visible: 'Book care'
+    visible: 'Book a nanny'
     timeout: 60000
 
 # ── The inbox: every card kind, unread ─────────────────────────────────────
@@ -69,7 +69,7 @@ appId: com.nannyapp.mobile
 # ── A card with no link: a tap marks it read and opens Home ────────────────
 - tapOn: 'تحديث من فريق ناني ناو'
 - extendedWaitUntil:
-    visible: 'Book care'
+    visible: 'Book a nanny'
     timeout: 15000
 - tapOn: 'Open notifications'
 - scrollUntilVisible:

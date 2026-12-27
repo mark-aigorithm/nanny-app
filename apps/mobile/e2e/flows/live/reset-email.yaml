@@ -45,5 +45,5 @@ appId: com.nannyapp.mobile
       EMAIL: ${MANAGED_EMAIL}
       PASSWORD: ${MANAGED_NEW_PASSWORD}
 - extendedWaitUntil:
-    visible: 'Book care'
+    visible: 'Book a nanny'
     timeout: 60000

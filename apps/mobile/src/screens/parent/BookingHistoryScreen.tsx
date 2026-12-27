@@ -4,7 +4,6 @@ import {
   ScrollView,
   TouchableOpacity,
   Image,
-  ActivityIndicator,
   StatusBar,
   RefreshControl,
 } from 'react-native';
@@ -13,7 +12,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import OngoingBookingBanner from '@mobile/components/OngoingBookingBanner';
-import { FadeInView, PressableScale } from '@mobile/components/ui';
+import { BrandLoader, FadeInView, PressableScale } from '@mobile/components/ui';
 import { colors, screenPadding } from '@mobile/theme';
 import type { BookingTabKey } from '@mobile/types';
 import type { BookingResponse } from '@nanny-app/shared';
@@ -122,7 +121,7 @@ export default function BookingHistoryScreen() {
 
         {isLoading ? (
           <View style={styles.emptyState}>
-            <ActivityIndicator color={colors.primaryDark} />
+            <BrandLoader  />
           </View>
         ) : bookings.length === 0 ? (
           <View style={styles.emptyState}>

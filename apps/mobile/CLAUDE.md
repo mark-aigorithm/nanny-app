@@ -146,7 +146,9 @@ Before creating any new visual pattern, check if an existing component covers it
 - Haptics only through `@mobile/lib/haptics` (`hapticTap` for actions, `hapticSelect` for
   tabs/segments/chips) — usually via `PressableScale`'s `haptic` prop.
 - The parent tab screens are sibling `Tabs.Screen`s in `app/(parent)/(tabs)/`:
-  `fadeRiseTransition` (`lib/sceneTransitions.ts`) animates every switch, and the floating
+  switching between them has **no scene animation** (`animation: 'none'`): the navigator's
+  native-driven fade could be left at "hidden" by an interrupted switch, blanking the focused
+  tab, so don't add one back. The floating
   `BottomNav` is mounted once by `ParentTabBar` (the Tabs `tabBar`). **Never render `<BottomNav>`
   in a screen** — a screen that should carry the bar goes in `(tabs)/` and in `ROUTE_TO_TAB`
   (`components/ParentTabBar.tsx`).

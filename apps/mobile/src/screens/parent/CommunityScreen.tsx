@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { View, ScrollView, Pressable, ActivityIndicator, RefreshControl, FlatList } from 'react-native';
+import { View, ScrollView, Pressable, RefreshControl, FlatList } from 'react-native';
 import { Text } from '@mobile/components/ui/text';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -8,6 +8,7 @@ import ParentTabFab from '@mobile/components/ParentTabFab';
 import PostCard from '@mobile/components/community/PostCard';
 import { POST_TYPE_ICONS } from '@mobile/components/community/PostTagChip';
 import {
+  BrandLoader,
   FadeInView,
   PressableScale,
   ScreenContainer,
@@ -265,7 +266,7 @@ export default function CommunityScreen() {
         }
         ListEmptyComponent={
           isLoading ? (
-            <ActivityIndicator color={colors.primaryDark} style={styles.loadingIndicator} />
+            <BrandLoader style={styles.loadingIndicator} />
           ) : isError ? (
             <View style={styles.emptyState}>
               <Ionicons name="cloud-offline-outline" size={40} color={colors.textPlaceholder} />
@@ -292,7 +293,7 @@ export default function CommunityScreen() {
         }
         ListFooterComponent={
           isFetchingNextPage ? (
-            <ActivityIndicator color={colors.primaryDark} style={styles.footerLoader} />
+            <BrandLoader style={styles.footerLoader} />
           ) : null
         }
         renderItem={({ item, index }) => (

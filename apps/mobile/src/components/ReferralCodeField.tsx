@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, StyleSheet, ActivityIndicator } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import { Text, TextInput } from '@mobile/components/ui/text';
 import { Ionicons } from '@expo/vector-icons';
 
@@ -11,6 +11,7 @@ import {
   borderRadius as br,
   typeScale,
 } from '@mobile/theme';
+import { BrandLoader } from '@mobile/components/ui';
 
 interface Props {
   value: string;
@@ -48,7 +49,7 @@ export default function ReferralCodeField({ value, onChange }: Props) {
           autoCorrect={false}
           maxLength={32}
         />
-        {trimmed.length > 0 && check.isFetching && <ActivityIndicator color={colors.primaryDark} />}
+        {trimmed.length > 0 && check.isFetching && <BrandLoader size="sm"  />}
         {trimmed.length > 0 && !check.isFetching && result?.valid && (
           <Ionicons name="checkmark-circle" size={20} color={colors.successDark} />
         )}

@@ -3,12 +3,11 @@ import {
   View,
   ScrollView,
   Pressable,
-  ActivityIndicator,
   RefreshControl,
 } from 'react-native';
 import { Text } from '@mobile/components/ui/text';
 import { Ionicons } from '@expo/vector-icons';
-import { ScreenContainer } from '@mobile/components/ui';
+import { BrandLoader, ScreenContainer } from '@mobile/components/ui';
 import { colors } from '@mobile/theme';
 import { useBookingList, fmtBookingDate, fmtBookingTime } from '@mobile/hooks/useBookings';
 import { sortBookingsByStartTime } from '@mobile/hooks/useBookingShiftTimer';
@@ -78,7 +77,7 @@ export default function NannyDashboardScreen() {
         <View style={styles.earningsCard}>
           <Text style={styles.earningsTitle}>Your earnings</Text>
           {loadingDashboard ? (
-            <ActivityIndicator color={colors.primaryDark} style={{ marginVertical: 8 }} />
+            <BrandLoader style={{ marginVertical: 8 }} />
           ) : (
             <View style={styles.earningsRow}>
               <View style={styles.earningsItem}>
@@ -128,7 +127,7 @@ export default function NannyDashboardScreen() {
           </View>
           <View style={[styles.bookingsList, { marginTop: 14 }]}>
             {loadingBookings ? (
-              <ActivityIndicator color={colors.primaryDark} />
+              <BrandLoader  />
             ) : upcomingBookings.length === 0 ? (
               <Text style={styles.statLabel}>No upcoming bookings</Text>
             ) : (

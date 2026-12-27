@@ -40,7 +40,7 @@ onFlowComplete:
     env:
       EMAIL: ${MOTHER_EMAIL}
 - extendedWaitUntil:
-    visible: 'Book care'
+    visible: 'Book a nanny'
     timeout: 60000
 
 # ── Nothing to show ────────────────────────────────────────────────────────
@@ -58,6 +58,13 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: 'Refer a friend'
     timeout: 30000
+# The wallet's "Buy a package" row (shown while she has no package) pushes
+# this card down under the floating tab bar; centre it so the tap lands on it.
+- scrollUntilVisible:
+    element:
+      text: 'Refer a friend'
+    direction: DOWN
+    centerElement: true
 - tapOn: 'Refer a friend'
 - extendedWaitUntil:
     visible: 'Your code'

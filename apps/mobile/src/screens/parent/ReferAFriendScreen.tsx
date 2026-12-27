@@ -5,7 +5,6 @@ import {
   Pressable,
   Share,
   RefreshControl,
-  ActivityIndicator,
 } from 'react-native';
 import { Text } from '@mobile/components/ui/text';
 import { Ionicons } from '@expo/vector-icons';
@@ -13,7 +12,7 @@ import * as Clipboard from 'expo-clipboard';
 import { useRouter } from 'expo-router';
 import type { ReferralListItem } from '@nanny-app/shared';
 
-import { Button, Card, IconCircle, ScreenContainer, StackHeader } from '@mobile/components/ui';
+import { BrandLoader, Button, Card, IconCircle, ScreenContainer, StackHeader } from '@mobile/components/ui';
 import { colors, spacing } from '@mobile/theme';
 import { useBottomBarPadding } from '@mobile/hooks/useBottomInset';
 import { useReferralSummary } from '@mobile/hooks/useReferrals';
@@ -109,7 +108,7 @@ export default function ReferAFriendScreen() {
       >
         {summary.isLoading && (
           <View style={styles.center}>
-            <ActivityIndicator color={colors.primaryDark} />
+            <BrandLoader  />
           </View>
         )}
         {summary.isError && (

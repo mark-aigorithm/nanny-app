@@ -3,7 +3,6 @@ import {
   View,
   ScrollView,
   TouchableOpacity,
-  ActivityIndicator,
   RefreshControl,
   Pressable,
 } from 'react-native';
@@ -12,7 +11,7 @@ import type { NotificationResponse } from '@nanny-app/shared';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 
-import { FadeInView, IconCircle, PressableScale } from '@mobile/components/ui';
+import { BrandLoader, FadeInView, IconCircle, PressableScale } from '@mobile/components/ui';
 import {
   useMarkAllNotificationsRead,
   useMarkNotificationRead,
@@ -212,7 +211,7 @@ export default function NotificationsScreen() {
         </ScrollView>
 
         {isLoading ? (
-          <ActivityIndicator color={colors.primaryDark} style={styles.loader} />
+          <BrandLoader style={styles.loader} />
         ) : isError ? (
           <View style={styles.emptyState}>
             <Ionicons name="cloud-offline-outline" size={40} color={colors.textMuted} />

@@ -4,7 +4,6 @@ import {
   ScrollView,
   Image,
   StatusBar,
-  ActivityIndicator,
 } from 'react-native';
 import { Text } from '@mobile/components/ui/text';
 import type { ConversationResponse } from '@nanny-app/shared';
@@ -12,7 +11,7 @@ import { useRouter } from 'expo-router';
 
 import ParentTabHeader from '@mobile/components/ParentTabHeader';
 import ParentTabSearchStrip from '@mobile/components/ParentTabSearchStrip';
-import { FadeInView, PressableScale } from '@mobile/components/ui';
+import { BrandLoader, FadeInView, PressableScale } from '@mobile/components/ui';
 import { useConversations } from '@mobile/hooks/useMessaging';
 import { useFloatingNavClearance } from '@mobile/hooks/useBottomInset';
 import { formatAuthorName, formatPrice, formatTimeAgo } from '@mobile/lib/communityUtils';
@@ -123,7 +122,7 @@ export default function MessagesScreen() {
       >
         <View style={styles.conversationList}>
           {isLoading ? (
-            <ActivityIndicator color={colors.primaryDark} style={styles.loader} />
+            <BrandLoader style={styles.loader} />
           ) : conversations.length === 0 ? (
             <Text style={styles.emptyText}>
               No conversations yet. Message a seller from a marketplace post to start chatting.

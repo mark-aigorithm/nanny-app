@@ -19,6 +19,11 @@ jest.mock('@mobile/hooks/useIdGate', () => ({
   useIdGate: () => ({ needsId: false, gate: (fn: () => void) => fn }),
 }));
 
+// Her Care Points balance, shown on the Care Points row.
+jest.mock('@mobile/hooks/useRewards', () => ({
+  useRewardWallet: (enabled: boolean) => ({ data: enabled ? { pointsBalance: 1240 } : undefined }),
+}));
+
 // No SafeAreaProvider in jest — stub the insets hook the floating bar uses.
 jest.mock('react-native-safe-area-context', () => ({
   useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
@@ -51,27 +56,25 @@ describe('ServicesHubScreen', () => {
     usePendingPromoStore.setState({ pendingPromoCode: 'STALE' });
     const { getByText } = renderScreen();
 
-    fireEvent.press(getByText('Book a Nanny'));
+    fireEvent.press(getByText('Book a nanny'));
 
     expect(mockPush).toHaveBeenCalledWith('/(parent)/book/booking-date-picker');
     expect(usePendingPromoStore.getState().pendingPromoCode).toBeNull();
   });
 
-  it('shows the hero and the four service tiles', () => {
+  it('lists every service with what it is, and no Packages', () => {
     const { getByText, queryByText } = renderScreen();
-    getByText('Book a Nanny');
+    getByText('Care at home, by the hour');
     getByText('Community');
     getByText('Marketplace');
-    getByText('Events & Meetups');
-    getByText('Packages');
-    expect(queryByText('Care Points')).toBeNull();
+    getByText('Events');
+    getByText('Care Points');
+    getByText('1,240 pts');
+    expect(queryByText('Packages')).toBeNull();
   });
 
   it('navigates to each destination', () => {
     const { getByText } = renderScreen();
-
-    fireEvent.press(getByText('Book a Nanny'));
-    expect(mockPush).toHaveBeenCalledWith('/(parent)/book/booking-date-picker');
 
     fireEvent.press(getByText('Community'));
     expect(mockPush).toHaveBeenCalledWith({
@@ -85,31 +88,33 @@ describe('ServicesHubScreen', () => {
       params: { filter: 'Marketplace' },
     });
 
-    fireEvent.press(getByText('Events & Meetups'));
+    fireEvent.press(getByText('Events'));
     expect(mockPush).toHaveBeenCalledWith({
       pathname: '/(parent)/(tabs)/community',
       params: { filter: 'Events' },
     });
 
-    fireEvent.press(getByText('Packages'));
-    expect(mockPush).toHaveBeenCalledWith('/(parent)/packages');
+    fireEvent.press(getByText('Care Points'));
+    expect(mockPush).toHaveBeenCalledWith('/(parent)/rewards');
   });
 
-  it('gates booking and Packages for guests but leaves browsing open', () => {
+  it('gates booking and Care Points for guests but leaves browsing open', () => {
     useGuestStore.setState({ isGuest: true });
-    const { getByText } = renderScreen();
+    const { getByText, queryByText } = renderScreen();
 
-    fireEvent.press(getByText('Book a Nanny'));
+    expect(queryByText('1,240 pts')).toBeNull();
+
+    fireEvent.press(getByText('Book a nanny'));
     expect(mockPush).not.toHaveBeenCalled();
     expect(useRegisterPromptStore.getState().message).toBe(
       'Create your free account to book trusted, vetted nannies.',
     );
 
     useRegisterPromptStore.setState({ message: null });
-    fireEvent.press(getByText('Packages'));
+    fireEvent.press(getByText('Care Points'));
     expect(mockPush).not.toHaveBeenCalled();
     expect(useRegisterPromptStore.getState().message).toBe(
-      'Create your free account to buy care packages.',
+      'Create your free account to earn Care Points.',
     );
 
     fireEvent.press(getByText('Community'));

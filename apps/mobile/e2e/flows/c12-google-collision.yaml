@@ -61,7 +61,7 @@ appId: com.nannyapp.mobile
 - tapOn: 'Sign in'
 
 - extendedWaitUntil:
-    visible: 'Book care'
+    visible: 'Book a nanny'
     timeout: 60000
 
 # ── The proof: Google now hangs off her account ────────────────────────────

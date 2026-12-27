@@ -4,7 +4,6 @@ import {
   ScrollView,
   Pressable,
   Image,
-  ActivityIndicator,
 } from 'react-native';
 import { Text } from '@mobile/components/ui/text';
 import { Ionicons } from '@expo/vector-icons';
@@ -21,6 +20,7 @@ import {
   groupCareLogsByDay,
 } from '@mobile/lib/careLogUtils';
 import { styles } from './styles/booking-care-log-section.styles';
+import { BrandLoader } from '@mobile/components/ui';
 
 interface BookingCareLogSectionProps {
   bookingId: number;
@@ -65,7 +65,7 @@ export default function BookingCareLogSection({ bookingId }: BookingCareLogSecti
       </ScrollView>
 
       {isLoading ? (
-        <ActivityIndicator color={colors.primaryDark} />
+        <BrandLoader  />
       ) : sections.length === 0 ? (
         <Text style={styles.emptyText}>
           {activeFilter === 'All'

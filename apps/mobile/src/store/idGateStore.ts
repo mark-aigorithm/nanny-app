@@ -12,7 +12,7 @@ interface IdGateStore {
 /**
  * Drives the mother-side ID-upload modal (mounted in the parent layout).
  * Opened via `useIdGate` when a mother with no verified ID taps a gated action
- * (e.g. Book care). Mirrors `registerPromptStore` — one global open/close flag.
+ * (e.g. Book a nanny). Mirrors `registerPromptStore` — one global open/close flag.
  */
 export const useIdGateStore = create<IdGateStore>((set) => ({
   visible: false,

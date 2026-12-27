@@ -1,9 +1,9 @@
 import React from 'react';
-import { View, ScrollView, ActivityIndicator } from 'react-native';
+import { View, ScrollView } from 'react-native';
 import { Text } from '@mobile/components/ui/text';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter, useLocalSearchParams } from 'expo-router';
-import { ScreenContainer, StackHeader } from '@mobile/components/ui';
+import { BrandLoader, ScreenContainer, StackHeader } from '@mobile/components/ui';
 import { colors, spacing } from '@mobile/theme';
 import { useBottomBarPadding } from '@mobile/hooks/useBottomInset';
 import BookingCareLogSection from '@mobile/components/BookingCareLogSection';
@@ -39,7 +39,7 @@ export default function NannyBookingDetailScreen() {
   if (isLoading || !booking) {
     return (
       <ScreenContainer useSafeArea={false} style={styles.loadingCenter}>
-        <ActivityIndicator color={colors.primaryDark} />
+        <BrandLoader  />
       </ScreenContainer>
     );
   }

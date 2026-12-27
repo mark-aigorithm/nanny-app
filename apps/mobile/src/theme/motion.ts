@@ -29,6 +29,18 @@ export const motion = {
    * rises in under it, a short hold, then the page fades into the app.
    * About 1.3 s in all; under Reduce Motion only the exit fade runs.
    */
+  /**
+   * BrandLoader: one cycle is a heartbeat (a strong beat, a softer second
+   * one, then rest) with a halo rippling out of the heart and the dots
+   * filling in turn. Under Reduce Motion the mark only breathes in opacity.
+   */
+  loader: {
+    cycle: 1400,
+    beatScale: 1.12,
+    secondBeatScale: 1.07,
+    haloScale: 1.9,
+    breathe: 1200,
+  },
   splash: {
     beatScale: 1.08,
     beatUp: 220,

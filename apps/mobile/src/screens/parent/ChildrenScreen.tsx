@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, ScrollView, Pressable, Alert, ActivityIndicator } from 'react-native';
+import { View, ScrollView, Pressable, Alert } from 'react-native';
 import { Text } from '@mobile/components/ui/text';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
@@ -11,7 +11,7 @@ import {
 } from '@nanny-app/shared';
 
 import ChildFormSheet from '@mobile/components/ChildFormSheet';
-import { Button, ScreenContainer, StackHeader } from '@mobile/components/ui';
+import { BrandLoader, Button, ScreenContainer, StackHeader } from '@mobile/components/ui';
 import {
   useChildren,
   useCreateChild,
@@ -99,7 +99,7 @@ export default function ChildrenScreen() {
       >
         {isLoading ? (
           <View style={styles.center}>
-            <ActivityIndicator color={colors.primaryDark} />
+            <BrandLoader  />
           </View>
         ) : isError ? (
           <View>

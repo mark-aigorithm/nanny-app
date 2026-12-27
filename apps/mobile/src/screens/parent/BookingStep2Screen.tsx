@@ -1,8 +1,9 @@
 import React, { useEffect } from 'react';
-import { View, ActivityIndicator } from 'react-native';
+import { View } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 
 import { colors } from '@mobile/theme';
+import { BrandLoader } from '@mobile/components/ui';
 
 /**
  * Legacy route — payment method selection was removed.
@@ -21,7 +22,7 @@ export default function BookingStep2Screen() {
 
   return (
     <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.background }}>
-      <ActivityIndicator color={colors.primaryDark} />
+      <BrandLoader  />
     </View>
   );
 }

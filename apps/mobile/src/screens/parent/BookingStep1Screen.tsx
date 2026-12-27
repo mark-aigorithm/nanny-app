@@ -3,7 +3,6 @@ import {
   View,
   ScrollView,
   TouchableOpacity,
-  ActivityIndicator,
   Pressable,
 } from 'react-native';
 import { Text, TextInput } from '@mobile/components/ui/text';
@@ -20,7 +19,7 @@ import {
 } from '@nanny-app/shared';
 
 import { colors, spacing } from '@mobile/theme';
-import { Chip, CollapsibleCard, KeyboardAvoidingView } from '@mobile/components/ui';
+import { BrandLoader, Chip, CollapsibleCard, KeyboardAvoidingView } from '@mobile/components/ui';
 import { useCreateBooking, usePricingConfig, useValidatePromo } from '@mobile/hooks/useBookings';
 import { usePackageHours, usePackages } from '@mobile/hooks/usePackages';
 import { useRewardConfig, useRewardWallet } from '@mobile/hooks/useRewards';
@@ -579,7 +578,7 @@ export default function BookingStep1Screen() {
 
         {/* ── Price ── */}
         {isPricingLoading ? (
-          <ActivityIndicator color={colors.primaryDark} />
+          <BrandLoader  />
         ) : (
           <CollapsibleCard
             title="Price details"
